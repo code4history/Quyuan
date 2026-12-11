@@ -10,7 +10,7 @@
 ## Quyuan について
 
 Quyuan は GeoJSON テンプレートエンジンと統合マルチメディアビューアです。
-GeoJSON の feature を Nunjucks テンプレートで処理し、マーカーアイコンとポップアップ HTML を生成します。また、画像・パノラマ・動画をポップアップ内で表示する Web Components（`qy-swiper` / `qy-swiper-slide` / `qy-viewer`）を提供します。
+GeoJSON の feature を Nunjucks テンプレートで処理し、マーカーアイコンとポップアップ HTML を生成します。また、画像・パノラマ・YouTube / MP4 動画・3D モデル・Gaussian スプラットをポップアップ内で表示する Web Components（`qy-swiper` / `qy-swiper-slide` / `qy-viewer`）を提供します。
 プロジェクト名は、紀元前4世紀の中国の詩人・政治家である
 [屈原 (Qu Yuan)](https://en.wikipedia.org/wiki/Qu_Yuan) に由来しています。
 
@@ -25,7 +25,8 @@ Quyuan は MIT License のオープンソースソフトウェアです。
 - Nunjucks 文法による GeoJSON テンプレートエンジン（feature ごとに処理）
 - 複数キーのテンプレート定義（マーカーアイコン・ポップアップ HTML 等）・結果は各 feature に格納
 - Web Components ベースのマルチメディアビューア（`qy-swiper` / `qy-swiper-slide` / `qy-viewer`）
-- 対応メディア: 画像・360度全球画像・YouTube 動画・MP4 動画・3D モデル (MTL)・Gaussian Splatting
+- 対応メディア: 画像・360度全球画像・YouTube 動画・MP4 動画・3D モデル（OBJ/MTL）・Gaussian Splatting
+- Chuci による自前実装のカルーセルと統一ビューア、IndexedDB に保存する自動サムネイル
 - Leaflet・OpenLayers・MapLibre GL と連携（統合例は `docs/api/` を参照）
 
 ## セキュリティ
@@ -172,13 +173,49 @@ pnpm run test:e2e   # E2E テストの実行
 
 > ランタイム要件（特定リリースに紐づく）。
 
-- Node.js と pnpm（開発時）
-- ブラウザ: Chrome / Edge / Firefox / Safari（最新版）・Web Components サポート必須
+- 開発時: Node.js と pnpm。
+- 全コンポーネント: Web Components（Custom Elements・Shadow DOM）をサポートするブラウザ。
+- パノラマ・3D モデル・Gaussian の表示とサムネイル生成: WebGL 2。
+- 画像・動画のサムネイル生成: `OffscreenCanvas`。画像では `createImageBitmap` も使用。
+- YouTube のサムネイル取得: `fetch`。`OffscreenCanvas`・WebGL は不要。
+- サムネイルの永続キャッシュ: IndexedDB。利用できない場合も、閲覧とメモリ内サムネイルは動作。
 
 <!-- SECTION 7: Peer Dependencies -->
-<!-- Quyuan には peer dependency はありません。本節は省略します。 -->
+## Content Security Policy
+
+ホストページに CSP を設定する場合は、使う機能に応じて次の許可を追加してください。
+
+- Gaussian（Spark）には `script-src` の `'wasm-unsafe-eval'` と `worker-src` の `blob:` が必要です。Blob の Worker 作成時に例外が起きると、Spark は `data:` の Worker を試します。このフォールバックを使う場合は `worker-src` に `data:` も許可してください。
+- サムネイルの自動生成では、`img-src` の `blob:` を生成した画像に、`data:` を種類のアイコンに使います。パノラマやモデルのテクスチャを読み込む際にも Blob 画像を使います。動画サムネイルの生成には `media-src` の `blob:` が必要です。 カルーセルの前後ボタンも `img-src` の `data:` を使います。
+- YouTube の再生には `frame-src https://www.youtube.com https://www.youtube-nocookie.com` が必要です。YouTube の公開サムネイルを取得するため `connect-src` に、画像として直接表示するフォールバックのため `img-src` に `https://i.ytimg.com` を許可してください。
+- パッケージと遅延読み込みチャンクの配信元は `script-src`、fetch するメディアの配信元は `connect-src` に許可してください。直接表示する画像・動画の配信元はそれぞれ `img-src`・`media-src` に許可してください。`blob:` や `data:` のメディアを指定する場合も、実際に使うスキームを許可してください。
+- コンポーネントは Shadow DOM にインラインの `<style>` を挿入します。`style-src-elem`（指定しない場合は `style-src`）で、配布物中のスタイル本文に対応するハッシュを指定するなどして、このスタイルを許可してください。
+- Quyuan はブラウザでテンプレート文字列をコンパイルする際に Nunjucks を使います。テンプレートエンジンをブラウザで使う場合は、`@c4h/quyuan/template` を含め、`script-src` に `'unsafe-eval'` が必要です。
+
+## マルチメディア依存
+
+UI 入口は `@c4h/chuci` `^2.0.0` を optional peer dependency とし、配布する UI
+ビルドに同梱します。Chuci のカルーセルとビューアは Swiper.js・viewer.js・
+gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドでは Gaussian
+スプラット用の Spark を別チャンクとして必要時に読み込むため、`dist/` の全ファイルを
+一緒に配置してください。UMD・CDN ビルドは Spark を内包しています。
+テンプレート専用入口では Chuci は不要です。UI コンポーネントの型
+（`QyViewer`・`QySwiper`・`HTMLElementTagNameMap` の `qy-*` エントリ）を使う場合は
+`@c4h/chuci` もインストールしてください。`QySwiper` は Chuci のコンポーネント型を
+継承しています。
 
 <!-- SECTION 8: Ecosystem / Related Repositories -->
+## 1.x から 2.0 への移行
+
+2.0 は破壊的変更を含みます。変更の一覧は [CHANGELOG](CHANGELOG.md)、手順とコード例は [`docs/api/quyuan.ja.md` の「2.0 への移行」](docs/api/quyuan.ja.md#20-への移行) にあります。
+
+- `qy-swiper`・`qy-swiper-slide` を HTML（POI テンプレートを含む）に書くだけの使い方は、マークアップを変えずに動きます。配布物は `dist/` の全ファイルを一緒に配置してください（ESM ビルドは Spark を別チャンクで読み込みます）。テンプレート専用の入口に変更はありません。
+- `@c4h/chuci` を自分で入れている場合は `^2.0.0` に上げてください（optional peer 依存）。
+- JavaScript から `qy-viewer.open(url, type, attributes)`・`setSwiper`・`setCurrentSlideIndex`・`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` を使っている場合は、`open(items, index, { loop })`・`openViewer(index)` に書き換えてください。
+- `youtube` 種別は YouTube の動画だけを表示します。YouTube 以外のページを指定していたスライドはエラー表示になります。
+- Gaussian の `camera-position`・`camera-target`、3D モデルの `show-texture`・`fit-to-container` が実際に効くようになりました。効いていなかった属性を書いているデータは見え方を確かめてください。
+- CSP を設定しているページは、「Content Security Policy」の許可を追加してください。
+
 ## エコシステム
 
 Quyuan は [Code for History](https://github.com/code4history) が運営する

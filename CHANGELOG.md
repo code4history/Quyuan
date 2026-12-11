@@ -2,6 +2,40 @@
 
 このプロジェクトの主な変更を記録します。版数は [Semantic Versioning](https://semver.org/) に従います。
 
+## [Unreleased]
+
+2.0.0 として公開する予定の変更です。1.x からの移行の手順は [docs/api/quyuan.ja.md](docs/api/quyuan.ja.md) を参照してください。
+
+Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyuan.md](docs/api/quyuan.md).
+
+### 日本語
+
+#### 2.0 の破壊的変更
+- `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、CSS 変数は維持する。
+- カルーセルと画像・360 度ビューアを Chuci の実装へ替え、Gaussian の描画を Spark へ移した。Swiper・viewer.js・gsplat・A-Frame を使わず、three.js を同梱し、Spark は必要時に読み込む。
+- `youtube` 種別は YouTube の動画だけを表示する。以前は YouTube と判定できない HTTPS ページもそのまま枠に表示していた。
+
+#### 2.0 の追加
+- `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
+
+#### 2.0 の修正
+- 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
+- Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。
+
+### English
+
+#### 2.0 breaking changes
+- Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and CSS variables remain compatible.
+- Replaced the carousel and image/panorama viewers with Chuci's implementations and moved Gaussian rendering to Spark. Removed Swiper, viewer.js, gsplat, and A-Frame; three.js is bundled and Spark loads on demand.
+- The `youtube` type now displays YouTube videos only. Previously it embedded other HTTPS pages directly in the frame.
+
+#### 2.0 added
+- Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
+
+#### 2.0 fixed
+- The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
+- Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view.
+
 ## [1.1.2] - 2026-12-07
 
 1.1.2-rc.1 と同じ内容の正式版です（版番号と、内部依存の指定を RC から正式版（^1.0.3）へ戻したことだけが違います）。変更点は 1.1.2-rc.1 までの各項を参照してください。

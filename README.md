@@ -12,8 +12,8 @@
 Quyuan is a GeoJSON template engine with an integrated multimedia viewer.
 It processes GeoJSON features through Nunjucks templates to generate marker
 icons and popup HTML, and provides Web Components (`qy-swiper` /
-`qy-swiper-slide` / `qy-viewer`) for displaying images, panoramas, and videos
-inside popups.
+`qy-swiper-slide` / `qy-viewer`) for displaying images, panoramas, YouTube and
+MP4 videos, 3D models, and Gaussian splats inside popups.
 The project is named after
 [Qu Yuan (屈原)](https://en.wikipedia.org/wiki/Qu_Yuan), a Chinese poet and
 politician from the 4th century BC.
@@ -29,7 +29,8 @@ Quyuan is open-source under the MIT License.
 - GeoJSON template engine using Nunjucks syntax (per-feature processing)
 - Multiple template keys (marker icons, popup HTML, etc.) with results stored in each feature
 - Web Components-based multimedia viewer (`qy-swiper` / `qy-swiper-slide` / `qy-viewer`)
-- Supported media: images, 360-degree panoramas, YouTube videos, MP4 videos, 3D models (MTL), Gaussian Splatting
+- Supported media: images, 360-degree panoramas, YouTube videos, MP4 videos, 3D models (OBJ/MTL), Gaussian Splatting
+- Chuci's self-contained carousel and unified viewer, with automatic thumbnails cached in IndexedDB
 - Works with Leaflet, OpenLayers, and MapLibre GL (integration examples in `docs/api/`)
 
 ## Security
@@ -176,13 +177,48 @@ pnpm run test:e2e   # Run E2E tests
 
 > Runtime requirements (release-dependent).
 
-- Node.js and pnpm (for development)
-- Browser: Chrome / Edge / Firefox / Safari (latest) — requires Web Components support
+- Development: Node.js and pnpm.
+- All components: a browser with Web Components support (Custom Elements and Shadow DOM).
+- Panorama, 3D model, and Gaussian viewing/thumbnails: WebGL 2.
+- Image and video thumbnail generation: `OffscreenCanvas`; image generation also uses `createImageBitmap`.
+- YouTube thumbnail retrieval: `fetch`; neither `OffscreenCanvas` nor WebGL is required.
+- Persistent thumbnail caching: IndexedDB. If unavailable, browsing and in-memory thumbnails still work.
 
 <!-- SECTION 7: Peer Dependencies -->
-<!-- Quyuan has no peer dependencies. This section is omitted. -->
+## Content Security Policy
+
+If the host page sets a CSP, add the source expressions needed by the features you use.
+
+- Gaussian (Spark) uses `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. If creating the Blob worker throws, Spark tries a `data:` worker. Allow `data:` in `worker-src` only if you need that fallback.
+- Automatic thumbnails use `blob:` for generated images and `data:` for media-type icons in `img-src`. The panorama and model texture decoders also use Blob images. Video thumbnail generation uses `blob:` in `media-src`. The carousel also uses `data:` image masks for its navigation arrows.
+- YouTube playback uses `frame-src https://www.youtube.com https://www.youtube-nocookie.com`. For YouTube thumbnails, allow `https://i.ytimg.com` in `connect-src` for the fetch and in `img-src` for the direct-image fallback.
+- Allow the origins that serve the package and its lazy-loaded chunks in `script-src`, fetched media in `connect-src`, and directly loaded images and video in `img-src` and `media-src` respectively. Use the actual source scheme for any `blob:` or `data:` media you supply.
+- The components insert inline `<style>` blocks in their shadow roots. Permit those blocks in `style-src-elem` (or `style-src` if it governs style elements), for example by allowing hashes that match the bundled style text.
+- Quyuan uses Nunjucks to compile template strings in the browser. Browser-side template rendering requires `'unsafe-eval'` in `script-src`, including with the `@c4h/quyuan/template` entry point. This applies when you use the template engine.
+
+## Multimedia dependency
+
+The UI entry uses `@c4h/chuci` `^2.0.0` as an optional peer dependency and
+bundles it in the distributed UI build. Chuci's carousel and viewers do not use
+Swiper.js, viewer.js, gsplat, or A-Frame; they bundle three.js. The ESM build
+loads a separate Spark chunk on demand for Gaussian splats, so keep all `dist/`
+files together. The UMD/CDN build contains Spark. The template-only entry does
+not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
+`qy-*` entries in `HTMLElementTagNameMap`), install `@c4h/chuci` as well;
+`QySwiper` inherits Chuci's component types.
 
 <!-- SECTION 8: Ecosystem / Related Repositories -->
+## Upgrading from 1.x to 2.0
+
+2.0 contains breaking changes. The full list is in the [CHANGELOG](CHANGELOG.md); step-by-step instructions with code are in ["Migrating to 2.0" in `docs/api/quyuan.md`](docs/api/quyuan.md#migrating-to-20).
+
+- Pages (and POI templates) that only write `qy-swiper` / `qy-swiper-slide` in HTML keep working without markup changes. Deploy all files in `dist/` together (the ESM build loads Spark from a separate chunk). The template-only entry point is unchanged.
+- If you install `@c4h/chuci` yourself, raise it to `^2.0.0` (optional peer dependency).
+- If your JavaScript uses `qy-viewer.open(url, type, attributes)`, `setSwiper`, `setCurrentSlideIndex`, or `qy-swiper.openViewer(imageUrl, imageType, slideIndex)`, switch to `open(items, index, { loop })` and `openViewer(index)`.
+- The `youtube` type displays YouTube videos only. Slides that pointed it at other pages now show an error.
+- Gaussian `camera-position` / `camera-target` and 3D model `show-texture` / `fit-to-container` now take effect. Check how data that carried these previously ignored attributes looks.
+- If your page sets a CSP, add the sources listed under "Content Security Policy".
+
 ## Ecosystem
 
 Quyuan is part of the Maplat ecosystem by [Code for History](https://github.com/code4history).
