@@ -37,11 +37,15 @@ Quyuan is open-source under the MIT License.
 
 Templates are compiled to code by Nunjucks and run with access to the data you pass in. **Quyuan is not a sandbox.** Nunjucks is not a sandbox either: the checks Quyuan applies while a template renders close the known routes to arbitrary JavaScript, but they do not make a template from an untrusted author safe to evaluate. Use templates only from authors you trust, and never build templates from end-user input.
 
+A template holds everything it renders. The tags that load another template (`{% include %}`, `{% import %}`, `{% from %}` and `{% extends %}`) are refused, and a template that uses one fails with an error before it renders. Macros defined in the same template keep working.
+
+A template renders on the main thread and Quyuan sets no limit on its time or its number of iterations, so a slow template (a very large loop, or a slow regular expression) holds the page until it finishes.
+
 <!-- SECTION 5: Quick Start -->
 ## Quick Start
 
 <!-- release-pinned:start -->
-> **Current release: `1.1.1`**. This block is the only place in
+> **Current release: `1.1.2`**. This block is the only place in
 > this repository that carries a release version; everything outside it is
 > written against the 1.0 release.
 > npm: [`@c4h/quyuan`](https://www.npmjs.com/package/@c4h/quyuan)
@@ -128,7 +132,7 @@ pulling in the multimedia viewer dependencies.
 ### CDN (jsDelivr)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@1.1.1/dist/quyuan.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@1.1.2/dist/quyuan.umd.js"></script>
 ```
 
 ### API reference
@@ -204,6 +208,17 @@ not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
 `QySwiper` inherits Chuci's component types.
 
 <!-- SECTION 8: Ecosystem / Related Repositories -->
+## Upgrading from 1.x to 2.0
+
+2.0 contains breaking changes. The full list is in the [CHANGELOG](CHANGELOG.md); step-by-step instructions with code are in ["Migrating to 2.0" in `docs/api/quyuan.md`](docs/api/quyuan.md#migrating-to-20).
+
+- Pages (and POI templates) that only write `qy-swiper` / `qy-swiper-slide` in HTML keep working without markup changes. Deploy all files in `dist/` together (the ESM build loads Spark from a separate chunk). The template-only entry point is unchanged.
+- If you install `@c4h/chuci` yourself, raise it to `^2.0.0` (optional peer dependency).
+- If your JavaScript uses `qy-viewer.open(url, type, attributes)`, `setSwiper`, `setCurrentSlideIndex`, or `qy-swiper.openViewer(imageUrl, imageType, slideIndex)`, switch to `open(items, index, { loop })` and `openViewer(index)`.
+- The `youtube` type displays YouTube videos only. Slides that pointed it at other pages now show an error.
+- Gaussian `camera-position` / `camera-target` and 3D model `show-texture` / `fit-to-container` now take effect. Check how data that carried these previously ignored attributes looks.
+- If your page sets a CSP, add the sources listed under "Content Security Policy".
+
 ## Ecosystem
 
 Quyuan is part of the Maplat ecosystem by [Code for History](https://github.com/code4history).

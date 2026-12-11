@@ -1,6 +1,6 @@
 {
   "name": "@c4h/quyuan",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "description": "GeoJSON template extractor and multimedia viewer",
   "type": "module",
   "private": false,

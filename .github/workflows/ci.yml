@@ -21,10 +21,10 @@ jobs:
     
     - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
       with:
-        # ローカル開発と同じ pnpm 11 系にメジャー固定。
-        # pnpm 11 は package.json の pnpm フィールドを読まないため、
+        # ローカル開発と同じ pnpm 12 系にメジャー固定。
+        # pnpm 11 以降は package.json の pnpm フィールドを読まないため、
         # overrides は不要と実測し撤去。allowBuilds は必要なため ci/pnpm-workspace.ci.yaml へ分離した
-        version: 11
+        version: 12
 
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -32,10 +32,21 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'pnpm'
     
-    # pnpm 11 は allowBuilds を pnpm-workspace.yaml からしか読まない。ローカルでは同ファイルが
+    # pnpm 11 以降は allowBuilds を pnpm-workspace.yaml からしか読まない。ローカルでは同ファイルが
     # workspace ルート誤認を起こすためリポジトリ直下には置かず、CI でのみ展開する
     - name: Apply CI-only pnpm config
       run: cp ci/pnpm-workspace.ci.yaml pnpm-workspace.yaml
+
+    # Chuci 2.0 が npm に出るまで、開発用の依存は link:../Chuci のまま。CI は単独 clone なので、
+    # 隣に Chuci を置く（同じ名前のブランチがあればそれ、無ければ master。Chuci は dist を commit している）。
+    # Chuci 2.0 の公開後に依存を版指定へ戻し、この手順を消す
+    - name: Place the sibling Chuci (until Chuci 2.0 is published)
+      env:
+        BRANCH: ${{ github.head_ref || github.ref_name }}
+      run: |
+        git clone --depth 1 --branch "$BRANCH" https://github.com/code4history/Chuci ../Chuci \
+          || git clone --depth 1 https://github.com/code4history/Chuci ../Chuci
+        git -C ../Chuci log --oneline -1
 
     - name: Install dependencies
       run: pnpm install --frozen-lockfile

@@ -33,11 +33,15 @@ Quyuan は MIT License のオープンソースソフトウェアです。
 
 テンプレートは Nunjucks がコードとしてコンパイルし、渡したデータにアクセスできます。**Quyuan はサンドボックスではありません。** Nunjucks もサンドボックスではなく、Quyuan が描画時に行う確認は任意の JavaScript に至る既知の経路を塞ぐものですが、信頼できない書き手のテンプレートを安全に評価できるようにするものではありません。テンプレートは信頼できる書き手のものだけを使い、利用者の入力からテンプレートを作らないでください。
 
+テンプレートは、描画するものをすべて自分の中に持ちます。他のテンプレートを読み込むタグ（`{% include %}`・`{% import %}`・`{% from %}`・`{% extends %}`）は使えず、使ったテンプレートは描画の前に評価の誤りになります。同じテンプレートの中で定義したマクロはこれまでどおり使えます。
+
+テンプレートはメインスレッドで描画され、Quyuan は時間にも繰り返しの回数にも上限を置きません。時間のかかるテンプレート（非常に大きな繰り返しや、遅い正規表現）は、終わるまでページを止めます。
+
 <!-- SECTION 5: Quick Start -->
 ## クイックスタート
 
 <!-- release-pinned:start -->
-> **現在のリリース: `1.1.1`**。このブロックは本リポジトリで唯一
+> **現在のリリース: `1.1.2`**。このブロックは本リポジトリで唯一
 > リリース版数を持つ場所です。ブロックの外はすべて 1.0 正式版を前提に
 > 書かれています。
 > npm: [`@c4h/quyuan`](https://www.npmjs.com/package/@c4h/quyuan)
@@ -124,7 +128,7 @@ const result = Quyuan.templateExtractor({ geojson, templates });
 ### CDN（jsDelivr）
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@1.1.1/dist/quyuan.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@1.1.2/dist/quyuan.umd.js"></script>
 ```
 
 ### API リファレンス
@@ -201,6 +205,17 @@ gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドで�
 継承しています。
 
 <!-- SECTION 8: Ecosystem / Related Repositories -->
+## 1.x から 2.0 への移行
+
+2.0 は破壊的変更を含みます。変更の一覧は [CHANGELOG](CHANGELOG.md)、手順とコード例は [`docs/api/quyuan.ja.md` の「2.0 への移行」](docs/api/quyuan.ja.md#20-への移行) にあります。
+
+- `qy-swiper`・`qy-swiper-slide` を HTML（POI テンプレートを含む）に書くだけの使い方は、マークアップを変えずに動きます。配布物は `dist/` の全ファイルを一緒に配置してください（ESM ビルドは Spark を別チャンクで読み込みます）。テンプレート専用の入口に変更はありません。
+- `@c4h/chuci` を自分で入れている場合は `^2.0.0` に上げてください（optional peer 依存）。
+- JavaScript から `qy-viewer.open(url, type, attributes)`・`setSwiper`・`setCurrentSlideIndex`・`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` を使っている場合は、`open(items, index, { loop })`・`openViewer(index)` に書き換えてください。
+- `youtube` 種別は YouTube の動画だけを表示します。YouTube 以外のページを指定していたスライドはエラー表示になります。
+- Gaussian の `camera-position`・`camera-target`、3D モデルの `show-texture`・`fit-to-container` が実際に効くようになりました。効いていなかった属性を書いているデータは見え方を確かめてください。
+- CSP を設定しているページは、「Content Security Policy」の許可を追加してください。
+
 ## エコシステム
 
 Quyuan は [Code for History](https://github.com/code4history) が運営する

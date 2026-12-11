@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+2.0.0 として公開する予定の変更です。1.x からの移行の手順は [docs/api/quyuan.ja.md](docs/api/quyuan.ja.md) を参照してください。
+
+Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyuan.md](docs/api/quyuan.md).
+
 ### 日本語
 
 #### 2.0 の破壊的変更
@@ -17,7 +21,6 @@
 #### 2.0 の修正
 - 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
 - Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。
-- 1.1.1 の「既知の問題」にあった、Chuci の `realIndex` のずれによる閉じた後の画像のずれを解消。2.0 では Swiper を外したため、不具合の対象だった仕組み自体がなくなる。
 
 ### English
 
@@ -32,7 +35,28 @@
 #### 2.0 fixed
 - The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
 - Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view.
-- Resolved the Chuci `realIndex` drift listed under "Known issues" in 1.1.1, which could show a different image after closing the viewer. In 2.0, removing Swiper removes the mechanism that contained the bug.
+
+## [1.1.2] - 2026-12-07
+
+1.1.2-rc.1 と同じ内容の正式版です（版番号と、内部依存の指定を RC から正式版（^1.0.3）へ戻したことだけが違います）。変更点は 1.1.2-rc.1 までの各項を参照してください。
+
+## [1.1.2-rc.1] - 2026-11-26
+
+### Security
+- テンプレートが別のテンプレートを読み込めないようにした。テンプレートの環境に読み込み元（loader）を持たせず、別のテンプレートを読み込むタグ（`include`・`import`・`from`・`extends`）を使うテンプレートは描画の前に評価の誤りにする。読み込み先のテンプレートが関所の静的な検査を通らずに評価される経路があったため。文字列でないテンプレートも描画の前に断る
+- README に、テンプレートはメインスレッドで時間の上限なく描画されることを書き足した。信頼できる書き手のテンプレートだけを使う前提は変わらない
+- 開発用の依存の、脆弱性が報告された推移的な依存（`undici`・`fast-uri`・`minimatch`）を修正済みの版へ上げた。npm パッケージの実行時の依存は変わらない
+
+### Changed
+- 同梱する `@c4h/chuci` を Chuci の RC（1.0.3-rc.1）へ追随。1.1.1 の「既知の問題」に書いた、`cc-swiper` を「前へ」で 1 回戻したあと `cc-viewer` で画像を送ると閉じたときに別の画像が表示される不具合は、Chuci 1.0.3 で直った
+
+### Security (English)
+- Templates can no longer load other templates. The template environment has no loader, and a template that uses a tag that loads another template (`include`, `import`, `from`, `extends`) is refused before rendering, because a loaded template was evaluated without the static check. Templates that are not strings are refused as well
+- The README now states that a template renders on the main thread without a time limit. Only use templates from trusted authors, as before
+- Vulnerable transitive development dependencies (`undici`, `fast-uri`, `minimatch`) were raised to patched versions. The runtime dependencies of the npm package do not change
+
+### Changed (English)
+- The bundled `@c4h/chuci` follows the Chuci release candidate (1.0.3-rc.1). The known issue listed in 1.1.1 (after going back once with "previous" in `cc-swiper` and then navigating in `cc-viewer`, a different image was shown on close) is fixed in Chuci 1.0.3
 
 ## [1.1.1] - 2026-11-02
 

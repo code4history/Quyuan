@@ -170,7 +170,7 @@ const Ll = `
 }, oo = {
   ja: "1 本指／左ドラッグ：回転／移動　2 本指／右ドラッグ：平行移動　ホイール／ピンチ：拡大縮小　ダブルクリック／ダブルタップ：初期表示に戻す",
   en: "One finger / left drag: rotate / move  Two fingers / right drag: pan  Wheel / pinch: zoom  Double-click / double-tap: reset view"
-}, Cs = "186", Xc = 0, lo = 1, Kc = 2, An = 1, qc = 2, Lr = 3, Ci = 0, Pt = 1, fi = 2, gi = 0, Nr = 1, co = 2, ho = 3, uo = 4, Yc = 5, cr = 100, Zc = 101, Jc = 102, $c = 103, Qc = 104, eh = 200, th = 201, ih = 202, rh = 203, Cl = 204, Pl = 205, nh = 206, ah = 207, sh = 208, oh = 209, lh = 210, ch = 211, hh = 212, uh = 213, dh = 214, Ba = 0, za = 1, Va = 2, Br = 3, Ga = 4, Ha = 5, Wa = 6, ja = 7, Ps = 0, ph = 1, fh = 2, ni = 0, Il = 1, Nl = 2, Dl = 3, Ul = 4, Ol = 5, Fl = 6, kl = 7, Bl = 300, Gi = 301, fr = 302, ra = 303, na = 304, qn = 306, Fn = 1e3, mi = 1001, Xa = 1002, Et = 1003, mh = 1004, Jr = 1005, At = 1006, aa = 1007, Bi = 1008, $v = 1008, Ot = 1009, zl = 1010, Vl = 1011, zr = 1012, Is = 1013, ai = 1014, ii = 1015, si = 1016, Ns = 1017, Ds = 1018, Vr = 1020, Gl = 35902, Hl = 35899, Wl = 1021, jl = 1022, Yt = 1023, yi = 1026, zi = 1027, Xl = 1028, Us = 1029, Hi = 1030, Os = 1031, Fs = 1033, Rn = 33776, Ln = 33777, Cn = 33778, Pn = 33779, Ka = 35840, qa = 35841, Ya = 35842, Za = 35843, Ja = 36196, $a = 37492, Qa = 37496, es = 37488, ts = 37489, kn = 37490, is = 37491, rs = 37808, ns = 37809, as = 37810, ss = 37811, os = 37812, ls = 37813, cs = 37814, hs = 37815, us = 37816, ds = 37817, ps = 37818, fs = 37819, ms = 37820, gs = 37821, vs = 36492, _s = 36494, ys = 36495, xs = 36283, Ss = 36284, Bn = 36285, Ms = 36286, gh = 3200, zn = 0, vh = 1, Li = "", Mt = "srgb", Vn = "srgb-linear", Gn = "linear", rt = "srgb", sa = 7680, _h = 519, yh = 512, xh = 513, Sh = 514, ks = 515, Mh = 516, bh = 517, Bs = 518, Eh = 519, wh = 35044, po = "300 es", ri = 2e3, Gr = 2001;
+}, Cs = "186", Xc = 0, lo = 1, Kc = 2, An = 1, qc = 2, Lr = 3, Ci = 0, Pt = 1, fi = 2, gi = 0, Nr = 1, co = 2, ho = 3, uo = 4, Yc = 5, cr = 100, Zc = 101, Jc = 102, $c = 103, Qc = 104, eh = 200, th = 201, ih = 202, rh = 203, Cl = 204, Pl = 205, nh = 206, ah = 207, sh = 208, oh = 209, lh = 210, ch = 211, hh = 212, uh = 213, dh = 214, Ba = 0, za = 1, Va = 2, Br = 3, Ga = 4, Ha = 5, Wa = 6, ja = 7, Ps = 0, ph = 1, fh = 2, ni = 0, Il = 1, Nl = 2, Dl = 3, Ul = 4, Ol = 5, Fl = 6, kl = 7, Bl = 300, Gi = 301, fr = 302, ra = 303, na = 304, qn = 306, Fn = 1e3, mi = 1001, Xa = 1002, Et = 1003, mh = 1004, Jr = 1005, At = 1006, aa = 1007, Bi = 1008, Qv = 1008, Ot = 1009, zl = 1010, Vl = 1011, zr = 1012, Is = 1013, ai = 1014, ii = 1015, si = 1016, Ns = 1017, Ds = 1018, Vr = 1020, Gl = 35902, Hl = 35899, Wl = 1021, jl = 1022, Yt = 1023, yi = 1026, zi = 1027, Xl = 1028, Us = 1029, Hi = 1030, Os = 1031, Fs = 1033, Rn = 33776, Ln = 33777, Cn = 33778, Pn = 33779, Ka = 35840, qa = 35841, Ya = 35842, Za = 35843, Ja = 36196, $a = 37492, Qa = 37496, es = 37488, ts = 37489, kn = 37490, is = 37491, rs = 37808, ns = 37809, as = 37810, ss = 37811, os = 37812, ls = 37813, cs = 37814, hs = 37815, us = 37816, ds = 37817, ps = 37818, fs = 37819, ms = 37820, gs = 37821, vs = 36492, _s = 36494, ys = 36495, xs = 36283, Ss = 36284, Bn = 36285, Ms = 36286, gh = 3200, zn = 0, vh = 1, Li = "", Mt = "srgb", Vn = "srgb-linear", Gn = "linear", rt = "srgb", sa = 7680, _h = 519, yh = 512, xh = 513, Sh = 514, ks = 515, Mh = 516, bh = 517, Bs = 518, Eh = 519, wh = 35044, po = "300 es", ri = 2e3, Gr = 2001;
 function Th(r) {
   for (let e = r.length - 1; e >= 0; --e)
     if (r[e] >= 65535) return !0;
@@ -3992,7 +3992,7 @@ class Gs extends mt {
     this.layerUpdates.clear();
   }
 }
-class r_ extends Gt {
+class n_ extends Gt {
   /**
    * Constructs a new array render target.
    *
@@ -9981,7 +9981,7 @@ class xu extends Zt {
     super(e), this.isRawShaderMaterial = !0, this.type = "RawShaderMaterial";
   }
 }
-class n_ extends oi {
+class a_ extends oi {
   /**
    * Constructs a new mesh standard material.
    *
@@ -11007,7 +11007,7 @@ class Cu {
     return typeof e != "string" || e === "" ? "" : (/^https?:\/\//i.test(t) && /^\//.test(e) && (t = t.replace(/(^https?:\/\/[^\/]+).*/i, "$1")), /^(https?:)?\/\//i.test(e) || /^data:.*,.*$/i.test(e) || /^blob:.*$/i.test(e) ? e : t + e);
   }
 }
-class a_ extends It {
+class s_ extends It {
   /**
    * Constructs a new instanced buffer geometry.
    */
@@ -11090,7 +11090,7 @@ class Iu extends Vt {
     super(), this.isArrayCamera = !0, this.isMultiViewCamera = !1, this.cameras = e;
   }
 }
-class s_ {
+class o_ {
   /**
    * Constructs a new timer.
    */
@@ -11309,7 +11309,7 @@ const pc = class {
   }
 };
 pc.prototype.isMatrix2 = !0;
-let l_ = pc;
+let c_ = pc;
 function Wo(r, e, t, i) {
   const n = Uu(i);
   switch (t) {
@@ -23558,7 +23558,7 @@ async function dv(r, e, t) {
       if (r.showTexture !== !1 && p.textureLoadFailed)
         throw new Error("Failed to load a required model texture");
     } else {
-      const { prepareGaussianScene: p } = await import("./gaussian-renderer-C8KC6Rgj-MKerTtxv.js");
+      const { prepareGaussianScene: p } = await import("./gaussian-renderer-C8KC6Rgj-COlLL1Yz.js");
       t.throwIfAborted(), await p(d, r, t, ov, xr);
     }
     t.throwIfAborted();
@@ -24491,7 +24491,7 @@ async function Lv(r) {
     case "3dmodel":
       return new $g();
     case "gaussian": {
-      const { GaussianRenderer: e } = await import("./gaussian-renderer-C8KC6Rgj-MKerTtxv.js");
+      const { GaussianRenderer: e } = await import("./gaussian-renderer-C8KC6Rgj-COlLL1Yz.js");
       return new e();
     }
     default:
@@ -28505,12 +28505,6 @@ const ea = /* @__PURE__ */ Ov(Bv), As = /* @__PURE__ */ new Set([
     case "Macro":
     case "Caller":
       return [r.name];
-    case "Import":
-      return [r.target];
-    case "FromImport":
-      return (r.names?.children ?? []).map(
-        (e) => e.typename === "Pair" ? e.value : e
-      );
     default:
       return [];
   }
@@ -28525,17 +28519,15 @@ const ea = /* @__PURE__ */ Ov(Bv), As = /* @__PURE__ */ new Set([
       const e = r.args?.children[r.args.children.length - 1];
       return e?.typename === "Dict" || e?.typename === "KeywordArgs" ? (e.children ?? []).map((t) => t.key) : [];
     }
-    case "FromImport":
-      return (r.names?.children ?? []).flatMap(
-        (e) => e.typename === "Pair" ? [e.key] : []
-      );
     default:
       return [];
   }
 }, El = (r) => {
   if (r?.typename !== "Symbol")
     throw new Error("Only plain names can be assigned in templates");
-}, jv = (r) => {
+}, jv = /* @__PURE__ */ new Set(["Include", "Import", "FromImport", "Extends"]), Xv = (r) => {
+  if (jv.has(r.typename))
+    throw new Error("Loading another template is not allowed in templates");
   if (r.typename === "Symbol")
     bl(r.value);
   else if (r.typename === "Is") {
@@ -28546,9 +28538,11 @@ const ea = /* @__PURE__ */ Ov(Bv), As = /* @__PURE__ */ new Set([
     if (El(e), As.has(String(e?.value)))
       throw new Error("Assigning to `" + String(e?.value) + "` is not allowed in templates");
   Wv(r).forEach(El);
-}, Xv = (r) => typeof r == "object" && r !== null && "typename" in r, Rs = (r, e) => {
-  Array.isArray(r) ? r.forEach((t) => Rs(t, e)) : Xv(r) && (e(r), Object.values(r).forEach((t) => Rs(t, e)));
-}, Kv = (r) => {
+}, Kv = (r) => typeof r == "object" && r !== null && "typename" in r, Rs = (r, e) => {
+  Array.isArray(r) ? r.forEach((t) => Rs(t, e)) : Kv(r) && (e(r), Object.values(r).forEach((t) => Rs(t, e)));
+}, qv = (r) => {
+  if (typeof r != "string")
+    throw new Error("Templates must be strings");
   const e = ea;
   let t;
   try {
@@ -28556,9 +28550,11 @@ const ea = /* @__PURE__ */ Ov(Bv), As = /* @__PURE__ */ new Set([
   } catch {
     return;
   }
-  Rs(t, jv);
-}, qv = () => ea.runtime, Yv = () => {
-  const r = new ea.Environment(), e = r;
+  Rs(t, Xv);
+}, Yv = () => ea.runtime, Zv = () => {
+  const r = new ea.Environment([]);
+  r.loaders = [];
+  const e = r;
   return e.getFilter = function(t) {
     if (!kr(this.filters, t) || !this.filters[t])
       throw new Error("filter not found: " + t);
@@ -28574,8 +28570,8 @@ const ea = /* @__PURE__ */ Ov(Bv), As = /* @__PURE__ */ new Set([
   }, r;
 };
 let ka = !1;
-function Zv(r) {
-  const e = qv();
+function Jv(r) {
+  const e = Yv();
   if (ka || !e)
     return r();
   const t = e.memberLookup, i = e.contextOrFrameLookup, n = e.callWrap;
@@ -28607,21 +28603,21 @@ function Zv(r) {
     e.memberLookup = t, e.contextOrFrameLookup = i, e.callWrap = n, ka = !1;
   }
 }
-function Jv(r) {
+function $v(r) {
   const e = {};
   for (const [i, n] of Object.entries(r.templates))
-    Kv(n), e[i] = ea.compile(n, Yv());
+    qv(n), e[i] = ea.compile(n, Zv());
   const t = (i) => {
     i.result = {};
     for (const n of Object.keys(r.templates))
       i.result[n] = e[n].render(i.properties || {});
   };
-  return Zv(() => {
+  return Jv(() => {
     "features" in r.geojson ? r.geojson.features.forEach(t) : t(r.geojson);
   }), r.geojson;
 }
-const c_ = {
-  templateExtractor: Jv
+const h_ = {
+  templateExtractor: $v
 };
 export {
   $n as $,
@@ -28643,10 +28639,10 @@ export {
   Ke as P,
   du as Q,
   _t as R,
-  n_ as S,
-  l_ as T,
+  a_ as S,
+  c_ as T,
   K as U,
-  c_ as V,
+  h_ as V,
   Pv as W,
   Xo as X,
   ji as Y,
@@ -28659,18 +28655,18 @@ export {
   Vt as c,
   gc as d,
   Vn as e,
-  $v as f,
+  Qv as f,
   fi as g,
   po as h,
   Pu as i,
   Xe as j,
   qs as k,
   ft as l,
-  a_ as m,
+  s_ as m,
   dc as n,
   ai as o,
   _i as p,
-  r_ as q,
+  n_ as q,
   Et as r,
   ut as s,
   Gs as t,
@@ -28678,6 +28674,6 @@ export {
   mt as v,
   bt as w,
   vr as x,
-  s_ as y,
+  o_ as y,
   qe as z
 };
