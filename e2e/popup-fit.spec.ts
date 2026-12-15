@@ -11,22 +11,26 @@ const inside = (inner: Box, outer: Box) =>
   inner.x + inner.width <= outer.x + outer.width + 1 &&
   inner.y + inner.height <= outer.y + outer.height + 1;
 
+// renewal-demo は同じページのスライダーが 6 種類のメディアのサムネイル（3D・Gaussian を含む）を裏で作るので、
+// CI のソフトウェア描画では手が塞がり、既定の 5 秒（playwright-ci の actionTimeout）では足りないことがある
+const SLOW = 20_000;
+
 async function checkControls(page: Page, popup: string, map: string, width: number) {
   const swiper = page.locator(`${popup} qy-swiper`).first();
   await expect(swiper).toBeVisible();
   await page.waitForTimeout(800); // autoPan の動きが終わるまで
   const screen = { x: 0, y: 0, width, height: page.viewportSize()!.height };
-  const mapBox = (await page.locator(map).boundingBox())!;
+  const mapBox = (await page.locator(map).boundingBox({ timeout: SLOW }))!;
   for (const selector of ['#previous', '#next', '.cc-bar-indicator']) {
     const target = swiper.locator(selector);
-    await expect(target, `${selector} is shown`).toBeVisible();
-    const box = (await target.boundingBox())!;
+    await expect(target, `${selector} is shown`).toBeVisible({ timeout: SLOW });
+    const box = (await target.boundingBox({ timeout: SLOW }))!;
     expect(inside(box, screen), `${selector} ${JSON.stringify(box)} is on the screen`).toBe(true);
     expect(inside(box, mapBox), `${selector} ${JSON.stringify(box)} is inside the map`).toBe(true);
   }
   // 他の要素に覆われずに押せる（trial は押せるかだけを確かめる）
-  await swiper.locator('#next').click({ trial: true, timeout: 3000 });
-  await swiper.locator('#previous').click({ trial: true, timeout: 3000 });
+  await swiper.locator('#next').click({ trial: true, timeout: SLOW });
+  await swiper.locator('#previous').click({ trial: true, timeout: SLOW });
 }
 
 for (const width of [390, 360]) {
@@ -50,14 +54,15 @@ for (const width of [390, 360]) {
     }
 
     test('renewal demo', async ({ page }) => {
+      test.setTimeout(120_000);
       await page.goto('/renewal-demo.html');
       await page.waitForFunction(() => 'renewalDemo' in window);
       await page.locator('#leaflet-map').scrollIntoViewIfNeeded();
       await page.locator('#leaflet-map .leaflet-marker-icon').click();
       await checkControls(page, '.leaflet-popup', '#leaflet-map', width);
       // ポップアップの枠そのものも地図の枠の中に収まる（地図の外へはみ出すと切れる）
-      const wrapper = (await page.locator('#leaflet-map .leaflet-popup-content-wrapper').boundingBox())!;
-      const map = (await page.locator('#leaflet-map').boundingBox())!;
+      const wrapper = (await page.locator('#leaflet-map .leaflet-popup-content-wrapper').boundingBox({ timeout: SLOW }))!;
+      const map = (await page.locator('#leaflet-map').boundingBox({ timeout: SLOW }))!;
       expect(inside(wrapper, map), `popup ${JSON.stringify(wrapper)} is inside the map ${JSON.stringify(map)}`).toBe(true);
     });
   });
