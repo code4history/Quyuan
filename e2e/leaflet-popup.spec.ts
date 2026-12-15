@@ -168,7 +168,8 @@ test.describe('Leaflet Popup with qy-swiper', () => {
         expect(afterClick.viewerVisible).toBe(true);
         
         // Take a screenshot after clicking
-        await page.screenshot({ path: 'e2e/screenshots/leaflet-popup-after-click.png', fullPage: true });
+        // 追跡しているスクリーンショットではないので、試験の出力先（test-results）へ出す
+        await page.screenshot({ path: test.info().outputPath('leaflet-popup-after-click.png'), fullPage: true });
       }
     }
   });

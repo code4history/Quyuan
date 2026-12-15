@@ -108,22 +108,34 @@ const main = async () => {
     map.getViewport()!.style.cursor = hit ? 'pointer' : '';
   });
 
+  const showPopup = (feature: FeatureLike) => {
+    const coordinates = (feature.getGeometry() as Point).getCoordinates();
+    const properties = feature.getProperties() as CustomFeatureProperties;
+
+    // ポップアップコンテンツの更新
+    const popupContent = container.querySelector('.popup-content');
+    if (popupContent) {
+      popupContent.innerHTML = properties.popupContent;
+    }
+
+    // ポップアップ位置の設定
+    popup.setPosition(coordinates);
+  };
+  // 試験（e2e）から n 番目の地点のポップアップを開くための入口。地図の画素を当てずに開ける
+  (window as any).quyuanDemo = {
+    map,
+    openPopup: (i: number) => {
+      const feature = vectorSource.getFeatures()[i];
+      if (feature) showPopup(feature);
+    }
+  };
+
   // クリックイベントの処理
   map.on('click', (evt) => {
     const feature = map.forEachFeatureAtPixel(evt.pixel, (feature: FeatureLike) => feature);
     
     if (feature) {
-      const coordinates = (feature.getGeometry() as Point).getCoordinates();
-      const properties = feature.getProperties() as CustomFeatureProperties;
-      
-      // ポップアップコンテンツの更新
-      const popupContent = container.querySelector('.popup-content');
-      if (popupContent) {
-        popupContent.innerHTML = properties.popupContent;
-      }
-      
-      // ポップアップ位置の設定
-      popup.setPosition(coordinates);
+      showPopup(feature);
     } else {
       popup.setPosition(undefined);
     }

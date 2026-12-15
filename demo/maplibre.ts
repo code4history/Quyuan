@@ -61,6 +61,17 @@ const main = async () => {
     }
   });
 
+  // 既定の maxWidth（240px）は外し、幅は maplibre.css で画面に収める。
+  // MapLibre は Leaflet・OpenLayers の autoPan に当たる動きを持たないので、地点を横の中央・
+  // 縦は少し下へ寄せて、上に出るポップアップが画面に収まるようにする
+  const openPopup = (coordinates: maplibregl.LngLatLike, html: string) => {
+    map.easeTo({ center: coordinates, offset: [0, map.getContainer().clientHeight / 4], duration: 250 });
+    return new maplibregl.Popup({ maxWidth: 'none', anchor: 'bottom' })
+      .setLngLat(coordinates)
+      .setHTML(html)
+      .addTo(map);
+  };
+
   map.on('load', async () => {
     try {
       // アイコンの読み込み
@@ -113,13 +124,16 @@ const main = async () => {
         const coordinates = (e.features[0].geometry as Point).coordinates.slice() as maplibregl.LngLatLike;
         const html = e.features[0].properties.popup_html;
 
-        if (html) {
-          new maplibregl.Popup()
-            .setLngLat(coordinates)
-            .setHTML(html)
-            .addTo(map);
-        }
+        if (html) openPopup(coordinates, html);
       });
+      // 試験（e2e）から n 番目の地点のポップアップを開くための入口。地図の画素を当てずに開ける
+      (window as any).quyuanDemo = {
+        map,
+        openPopup: (i: number) => {
+          const feature = simplifiedData.features[i];
+          if (feature) openPopup(feature.geometry.coordinates as maplibregl.LngLatLike, feature.properties.popup_html);
+        }
+      };
 
     } catch (error) {
       console.error('Error in map initialization:', error);
