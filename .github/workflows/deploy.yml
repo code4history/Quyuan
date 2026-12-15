@@ -47,7 +47,8 @@ jobs:
 
       # Chuci 2.0 が npm に出るまで、開発用の依存は link: で隣の Chuci を指す。その間だけ隣に Chuci を置く。
       # 置き場は package.json の link: から読むので、RC の版の commit で依存が npm の版に替わると何もしない段になる
-      # （RC の道具は隣を置く段を ci.yml からだけ消し、Quyuan で ci.yml 以外の workflow を変えると止まるため、
+      # （RC の道具は ../<dir> を含む隣を置く段をすべての workflow から消すが、Quyuan で変えてよい workflow の
+      # path は ci.yml だけなので、ここに ../Chuci と書くと道具が止まる。∴ 置き場は書かずに package.json から読み、
       # この段は道具に消させず、依存を npm 版へ戻した後に手で消す）
       - name: Place the sibling Chuci while the dependency is a link
         run: |

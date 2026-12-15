@@ -41,7 +41,9 @@ for (const width of [390, 360]) {
       test(page_, async ({ page }) => {
         await page.goto(`/${page_}.html`);
         await page.waitForFunction(() => 'quyuanDemo' in window, undefined, { timeout: 30_000 });
-        // おくまん地蔵尊（画像 3 枚）
+        // おくまん地蔵尊（画像 3 枚）。地図の印を叩かず、デモの試験用の入口から開く。
+        // MapLibre はこの試験の環境（ヘッドレスの chromium）では印の層が描かれず、queryRenderedFeatures が
+        // 0 件で叩く場所が無い（2026-12-15 に確かめた）。3 つの地図で開き方を揃えるため、どれも入口から開く
         await page.evaluate(() => (window as unknown as { quyuanDemo: { openPopup(i: number): void } }).quyuanDemo.openPopup(4));
         await checkControls(page, popup, '#map', width);
       });
@@ -53,6 +55,45 @@ for (const width of [390, 360]) {
       await page.locator('#leaflet-map').scrollIntoViewIfNeeded();
       await page.locator('#leaflet-map .leaflet-marker-icon').click();
       await checkControls(page, '.leaflet-popup', '#leaflet-map', width);
+      // ポップアップの枠そのものも地図の枠の中に収まる（地図の外へはみ出すと切れる）
+      const wrapper = (await page.locator('#leaflet-map .leaflet-popup-content-wrapper').boundingBox())!;
+      const map = (await page.locator('#leaflet-map').boundingBox())!;
+      expect(inside(wrapper, map), `popup ${JSON.stringify(wrapper)} is inside the map ${JSON.stringify(map)}`).toBe(true);
     });
+  });
+}
+
+// MapLibre のポップアップは、中で縦に送らずに最後の行まで見え、閉じるボタンも画面の中にある
+for (const [width, height] of [[1280, 800], [390, 844], [360, 800], [844, 390]]) {
+  test(`maplibre popup shows every line and its close button at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/maplibre.html');
+    await page.waitForFunction(() => 'quyuanDemo' in window, undefined, { timeout: 30_000 });
+    for (const index of [0, 3, 4]) {
+      await page.evaluate((i) => {
+        document.querySelectorAll('.maplibregl-popup').forEach((p) => p.remove());
+        (window as unknown as { quyuanDemo: { openPopup(i: number): void } }).quyuanDemo.openPopup(i);
+      }, index);
+      await page.waitForTimeout(600); // easeTo（250ms）が終わるまで
+      const r = await page.evaluate(() => {
+        const c = document.querySelector('.maplibregl-popup-content') as HTMLElement;
+        const b = c.getBoundingClientRect();
+        const close = c.querySelector('.maplibregl-popup-close-button')!.getBoundingClientRect();
+        const last = c.querySelector('.poi')?.lastElementChild?.getBoundingClientRect();
+        return {
+          overflow: c.scrollHeight - c.clientHeight,
+          box: [b.left, b.top, b.right, b.bottom],
+          close: [close.left, close.top, close.right, close.bottom],
+          last: last ? [last.top, last.bottom] : null,
+          screen: [innerWidth, innerHeight],
+        };
+      });
+      const label = `poi ${index} ${JSON.stringify(r)}`;
+      // 縦向き・横長の画面では中身が全部入る（横向きのスマートフォンは画面より高ければ中で送ってよい）
+      if (height >= 600) expect(r.overflow, label).toBeLessThanOrEqual(1);
+      expect(r.close[0] >= 0 && r.close[1] >= 0 && r.close[2] <= width && r.close[3] <= height, label).toBe(true);
+      expect(r.box[0] >= 0 && r.box[1] >= 0 && r.box[2] <= width && r.box[3] <= height, label).toBe(true);
+      if (r.last && height >= 600) expect(r.last[1] <= r.box[3], label).toBe(true);
+    }
   });
 }

@@ -62,14 +62,21 @@ const main = async () => {
   });
 
   // 既定の maxWidth（240px）は外し、幅は maplibre.css で画面に収める。
-  // MapLibre は Leaflet・OpenLayers の autoPan に当たる動きを持たないので、地点を横の中央・
-  // 縦は少し下へ寄せて、上に出るポップアップが画面に収まるようにする
+  // MapLibre は Leaflet・OpenLayers の autoPan に当たる動きを持たないので、地点を横の中央へ寄せ、
+  // 縦は上に出るポップアップ（閉じるボタンを含む）の上端が画面の上から 12px 以上離れる位置まで下げる
+  const POPUP_TOP_MARGIN = 12;
+  const POPUP_TIP = 12; // 地点とポップアップの下端の間（吹き出しの先）
   const openPopup = (coordinates: maplibregl.LngLatLike, html: string) => {
-    map.easeTo({ center: coordinates, offset: [0, map.getContainer().clientHeight / 4], duration: 250 });
-    return new maplibregl.Popup({ maxWidth: 'none', anchor: 'bottom' })
+    const popup = new maplibregl.Popup({ maxWidth: 'none', anchor: 'bottom' })
       .setLngLat(coordinates)
       .setHTML(html)
       .addTo(map);
+    const height = popup.getElement().getBoundingClientRect().height;
+    const half = map.getContainer().clientHeight / 2;
+    // 地点の画面上の高さ＝中央＋dy。ポップアップの上端（地点−高さ−先）が余白より下になる dy にする
+    const dy = Math.min(half - POPUP_TIP, Math.max(0, POPUP_TOP_MARGIN + height + POPUP_TIP - half));
+    map.easeTo({ center: coordinates, offset: [0, dy], duration: 250 });
+    return popup;
   };
 
   map.on('load', async () => {
