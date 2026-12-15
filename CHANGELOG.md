@@ -24,7 +24,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 
 #### 2.0 の追加
 - `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
-- Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・全体を収める・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
+- Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・画面に合わせる・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
 
 #### 2.0 の修正
@@ -48,7 +48,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 
 #### 2.0 added
 - Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
-- Inherited the Chuci 2.0 viewer controls: image zoom, fit, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
+- Inherited the Chuci 2.0 viewer controls: image zoom, fit to screen, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
 
 #### 2.0 fixed

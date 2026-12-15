@@ -220,9 +220,8 @@ elements are no longer available.
 | One-finger drag / left-mouse drag | Pan | Rotate around the target | Look around in the grab direction |
 | Mouse wheel / pinch | Zoom around the pointer or fingers | Move closer or farther | Change the field of view |
 | Two-finger drag / right-mouse drag | Pan | Pan parallel to the view | No action |
-| Double-click / double-tap | Reset the initial view | Reset the initial camera | Reset the initial direction |
-
-| Buttons / keys | Zoom, fit, rotate (`+` `-` `0` `L` `R`) | Reset (`0`) | Reset (`0`) |
+| Double-click / double-tap | Fit to screen | Reset the initial camera | Reset the initial direction |
+| Buttons / keys | Zoom, fit to screen, rotate (`+` `-` `0` `L` `R`) | Reset (`0`) | Reset (`0`) |
 
 Every viewer has a black background, shared loading/error feedback, a toolbar
 (media controls, "?" help, and close) at the top right, and navigation buttons
