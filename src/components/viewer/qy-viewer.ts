@@ -1,6 +1,6 @@
 import { QyElement } from '../../base/qy-element.js';
 import { CcViewer } from '@c4h/chuci';
-import type { MediaItem } from '@c4h/chuci';
+import type { MediaItemInput } from '@c4h/chuci';
 
 // Use this bundle's viewer even when a page has already registered another cc-viewer.
 class QyViewerInner extends CcViewer {}
@@ -13,7 +13,7 @@ export class QyViewer extends QyElement {
   private _currentSlideIndex: number = 0;
   private _currentType: string = "";
   private ccViewer?: CcViewer;
-  private items: MediaItem[] = [];
+  private items: MediaItemInput[] = [];
 
   static get observedAttributes() {
     return ['currentslideindex', 'currenttype']
@@ -56,10 +56,14 @@ export class QyViewer extends QyElement {
     super.attributeChangedCallback(name, oldVal, newVal);
   }
 
-  async open(items: MediaItem[], index: number, opts?: { loop?: boolean }) {
+  /**
+   * Open the viewer. Each item needs `url` and `type`; other fields are optional.
+   * The 1.x form `open(url, type, attributes)` rejects with a `TypeError` (this method is async).
+   */
+  async open(items: MediaItemInput[], index: number, opts?: { loop?: boolean }) {
     this.render();
     const viewer = this.ccViewer!;
-    this.items = items.slice();
+    this.items = Array.isArray(items) ? items.slice() : [];
     viewer.style.display = 'block';
     viewer.open(items, index, opts);
     this.currentSlideIndex = viewer.index;

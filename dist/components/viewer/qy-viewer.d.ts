@@ -1,5 +1,5 @@
 import { QyElement } from '../../base/qy-element.js';
-import { MediaItem } from '@c4h/chuci';
+import { MediaItemInput } from '@c4h/chuci';
 /** Wrapper preserving the public qy-viewer interface. */
 export declare class QyViewer extends QyElement {
     private _currentSlideIndex;
@@ -12,7 +12,11 @@ export declare class QyViewer extends QyElement {
     get currentType(): string | undefined;
     set currentType(value: string | undefined);
     attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void;
-    open(items: MediaItem[], index: number, opts?: {
+    /**
+     * Open the viewer. Each item needs `url` and `type`; other fields are optional.
+     * The 1.x form `open(url, type, attributes)` rejects with a `TypeError` (this method is async).
+     */
+    open(items: MediaItemInput[], index: number, opts?: {
         loop?: boolean;
     }): Promise<void>;
     close(): void;
