@@ -27,12 +27,28 @@ demand for Gaussian rendering and thumbnails.
 Displays multimedia content in a carousel. Set a height with CSS. Two or more
 slides loop and snap one item at a time. Autoplay advances every 5 seconds,
 pauses while this carousel's viewer is open, and resumes at the viewer's last
-selected item after it closes.
+selected item after it closes. It also pauses while a mouse pointer is over the
+carousel or keyboard focus (`:focus-visible`) is inside it, does not start when
+the user prefers reduced motion, and can be stopped with the stop/start button
+at the bottom left.
+
+The carousel is focusable and exposed as `role="region"` with
+`aria-roledescription="carousel"`; unless the page sets them, it adds
+`tabindex="0"`, `role`, `aria-roledescription`, and `aria-label` to itself.
+Left and Right Arrow move between slides, and Enter or Space on the carousel or
+on the current slide opens the viewer. A tap or click opens the viewer; moving
+more than 8 px in any direction (a swipe, or a vertical drag over a map) does
+not. Pointer events (`pointerdown`, `pointermove`, `pointerup`,
+`pointercancel`) do not leave the component, and `wheel` does not leave the
+slide area, so the map behind a popup does not move; `click` and keyboard
+events still reach outer listeners.
 
 **Attributes:**
 
 - `has-thumb`: Show the thumbnail gallery instead of the dot indicator.
 - `autoplay`: Enable automatic advancement.
+- `auto-thumbnail="false"`: Do not read cached thumbnails or generate thumbnails
+  for slides without `thumbnail-url`; show media-type icons instead.
 - `style`: CSS style; a height is recommended.
 
 **Inherited properties and methods:**
@@ -63,8 +79,8 @@ templates and passes them to Chuci.
 | `material-url` | MTL material URL for a `3dmodel`. |
 | `camera-position` | Initial camera position as `"x,y,z"` for `3dmodel` and `gaussian`. |
 | `camera-target` | Initial camera target as `"x,y,z"` for `3dmodel` and `gaussian`. |
-| `show-texture` | Set to `"false"` to hide a 3D model's texture; any other value shows it. The setting is honored when the viewer opens. |
-| `fit-to-container` | Boolean attribute. Fit the whole 3D model in the container. Explicit camera position/target values take precedence. |
+| `show-texture` | 3D model texture. Absent or `"true"` shows it; any other value (including `""` and `"false"`) hides it, as in 1.x. The setting is honored when the viewer opens. |
+| `fit-to-container` | Boolean attribute. Fit the whole 3D model in the container (explicit camera position/target values take precedence). For `video`, enlarge the video to fill the frame; without it a video is not enlarged beyond its resolution. |
 | `debug-mode` | Boolean attribute. Show the shared debug panel; 3D media include view and loading values. |
 
 `fit-to-container` and `debug-mode` are true when present, including when their
@@ -91,7 +107,7 @@ Applications normally read these state values rather than set them.
 
 **Methods:**
 
-- `open(items: MediaItem[], index: number, opts?: { loop?: boolean }): Promise<void>`: Open a media list at a zero-based index.
+- `open(items: MediaItemInput[], index: number, opts?: { loop?: boolean }): Promise<void>`: Open a media list at a zero-based index. Each item needs `url` and `type`; other fields are optional. Calling it the 1.x way (`open(url, type, attributes)`) rejects the returned promise with a `TypeError`; because the method is `async`, an unawaited call shows up as an unhandled rejection.
 - `close()`: Close the viewer.
 
 **Events from the wrapped viewer:**
@@ -100,9 +116,19 @@ Applications normally read these state values rather than set them.
   - `detail.index`: Current zero-based item index.
 - `cc-viewer-close`: Fired when the viewer closes.
 
-These events bubble and cross shadow DOM boundaries. Left and Right Arrow keys
-navigate, and Escape closes the viewer. Viewer navigation uses buttons and the
-keyboard rather than swipe gestures.
+These events bubble and cross shadow DOM boundaries. Viewer navigation uses
+buttons and the keyboard rather than swipe gestures.
+
+The viewer is a modal dialog (`aria-modal="true"`): Tab and Shift+Tab cycle
+inside it, the page behind it does not scroll, and closing it returns focus to
+where it was. Keys: Left/Right Arrow previous/next, Escape close (closes the
+help first when it is open), `?` controls help, and for images `+`/`-` zoom,
+`0` fit to screen, `L`/`R` rotate. The image viewer also shows zoom in, zoom
+out, fit to screen, rotate left, and rotate right buttons in the toolbar at the
+top right, next to the "?" help and close buttons. The help lists the pointer
+and keyboard controls for the current media. Rotating the fitted view keeps the
+whole picture visible; after zooming or panning, rotating keeps the point at
+the center and the apparent size.
 
 ## Migrating to 2.0
 
@@ -119,7 +145,36 @@ Review attributes that previously did not affect rendering. Gaussian
 `camera-position` and `camera-target`, and 3D model `show-texture` and
 `fit-to-container`, now work. `fit-to-container` is a boolean attribute, so
 `fit-to-container="false"` still enables fitting. Remove the attribute to
-disable it.
+disable it. `show-texture` is read as in 1.x (absent or `"true"` shows the
+texture), and video `fit-to-container` works as in 1.x.
+
+### Other changes to check
+
+- **`qy-viewer.swiper`** (the property set by `setSwiper`) has been removed.
+- **Viewer events.** In 1.x, `close`, `navigate-prev`, and `navigate-next` from
+  the inner viewer reached listeners outside `qy-viewer`. They are no longer
+  fired: listen for `cc-viewer-close` and `cc-viewer-index-change`
+  (`detail.index`).
+- **CSS custom properties.** `--cc-viewer-z-index-each` and Swiper's
+  `--swiper-*` properties are no longer read. Use `--qy-viewer-z-index` (or
+  Chuci's `--cc-viewer-z-index`) and `--cc-slider-theme-color` /
+  `--cc-slider-navigation-color`.
+- **Automatic thumbnails.** Slides without `thumbnail-url` now show generated
+  thumbnails: the source media is fetched (the server must allow CORS), results
+  are stored in IndexedDB (`chuci-thumbnails`, up to 50 MB), and YouTube
+  thumbnails are fetched from `https://i.ytimg.com`. Add
+  `auto-thumbnail="false"` to `qy-swiper` to turn this off.
+- **Map popups.** `qy-swiper` keeps pointer events inside the component and
+  `wheel` inside the slide area, so outer `pointerdown` and similar listeners
+  (including the map's) no longer see them. `click` and keyboard listeners
+  still work.
+- **Accessibility attributes.** `qy-swiper` adds `tabindex="0"`,
+  `role="region"`, `aria-roledescription="carousel"`, and `aria-label` to
+  itself unless the page sets them.
+- **Direct `open` calls.** The 1.x form `qy-viewer.open(url, type, attributes)`
+  rejects with a `TypeError` (as an unhandled rejection if not awaited).
+- **Size.** The UMD build is about 3.4 MB (about 1.0 MB in 1.x) because
+  three.js and Spark are bundled. Panorama viewing requires WebGL 2.
 
 ### Direct JavaScript viewer control
 
@@ -167,9 +222,12 @@ elements are no longer available.
 | Two-finger drag / right-mouse drag | Pan | Pan parallel to the view | No action |
 | Double-click / double-tap | Reset the initial view | Reset the initial camera | Reset the initial direction |
 
-Every viewer has a black background, shared loading/error feedback, a close
-button at the top right, and navigation buttons at the sides. The optional
-debug panel appears at the top left.
+| Buttons / keys | Zoom, fit, rotate (`+` `-` `0` `L` `R`) | Reset (`0`) | Reset (`0`) |
+
+Every viewer has a black background, shared loading/error feedback, a toolbar
+(media controls, "?" help, and close) at the top right, and navigation buttons
+at the sides. The help appears below the "?" button; the optional debug panel
+appears below the toolbar on the left.
 
 ## Caption and Indicator Rules
 
@@ -178,14 +236,14 @@ debug panel appears at the top left.
 - The caption bar occupies space below the media rather than covering it.
 - The caption is one line with overflow ellipsis; indicators are on the right.
 - Two or more slides show the bar, even when the caption is empty. One slide shows it only with a caption.
-- Two through eight slides show clickable dots. More than eight show `n / N`.
+- Two through eight slides show clickable dots. More than eight show `n / N` (five or more when the carousel is narrower than 480 px).
 - `has-thumb` replaces dots or the counter with the thumbnail gallery.
 
 ### Viewer
 
-- The caption wraps instead of being truncated. More than eight items use `n / N` instead of dots.
+- The caption wraps instead of being truncated. More than eight items (five or more on screens narrower than 480 px) use `n / N` instead of dots; resizing switches again.
 - The bar is shown when the viewer opens and after navigation.
-- For overlaid viewer controls, content interaction hides the bar; without further interaction it also hides after 3 seconds. A tap without dragging or mouse movement shows it again. Navigation and close buttons fade but remain usable.
+- For overlaid viewer controls, content interaction hides the bar; without further interaction it also hides after 3 seconds. A tap without dragging or mouse movement shows it again. All viewer buttons fade to 0.6 opacity but remain usable. The bar does not hide while keyboard focus is inside it or the help is open.
 - Video viewers reserve space for the bar so it does not cover native playback controls.
 
 ## Thumbnail Generation API

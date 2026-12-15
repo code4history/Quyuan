@@ -42,7 +42,7 @@ Quyuan は MIT License のオープンソースソフトウェアです。
 
 <!-- release-pinned:start -->
 > **現在のリリース: `1.1.2`**。このブロックは本リポジトリで唯一
-> リリース版数を持つ場所です。ブロックの外はすべて 1.0 正式版を前提に
+> リリース版数を持つ場所です。ブロックの外はすべて 2.0 正式版を前提に
 > 書かれています。
 > npm: [`@c4h/quyuan`](https://www.npmjs.com/package/@c4h/quyuan)
 > [![npm](https://img.shields.io/npm/v/@c4h/quyuan)](https://www.npmjs.com/package/@c4h/quyuan)
@@ -166,6 +166,13 @@ pnpm run build
 pnpm test           # テストの実行
 pnpm run test:e2e   # E2E テストの実行
 ```
+
+Chuci 2.0 が npm に出るまで、開発用の依存は `link:../Chuci` です。この
+リポジトリの隣に [Chuci](https://github.com/code4history/Chuci) を clone して
+ください。CI（`ci.yml`）とデモの配備（`deploy.yml`）も同じく隣に Chuci を置きます。
+リリースの道具が消すのは `ci.yml` の段だけです。`deploy.yml` の段は `package.json` の
+`link:` から置き場を読み、依存が npm の版に替わると何もしません。依存を npm 版へ
+戻した後に消してください。
 <!-- release-pinned:end -->
 
 <!-- SECTION 6: Prerequisites -->
@@ -215,6 +222,13 @@ gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドで�
 - `youtube` 種別は YouTube の動画だけを表示します。YouTube 以外のページを指定していたスライドはエラー表示になります。
 - Gaussian の `camera-position`・`camera-target`、3D モデルの `show-texture`・`fit-to-container` が実際に効くようになりました。効いていなかった属性を書いているデータは見え方を確かめてください。
 - CSP を設定しているページは、「Content Security Policy」の許可を追加してください。
+- `qy-viewer.swiper` は削除しました。ビューアは `close`・`navigate-prev`・`navigate-next` を出しません（1.x では `qy-viewer` の外まで届いていました）。`cc-viewer-close`・`cc-viewer-index-change` を使ってください。
+- CSS 変数 `--cc-viewer-z-index-each` と `--swiper-*` は読みません。`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` を使ってください。
+- `thumbnail-url` のないスライドはサムネイルを自動で作ります（元メディアを fetch し、IndexedDB に最大 50 MB 保存し、YouTube は `i.ytimg.com` から取得）。止めるには `qy-swiper` に `auto-thumbnail="false"` を付けます。
+- `qy-swiper` は pointer 系のイベント（`pointerdown` など）を部品の外へ、`wheel` をスライドの外へ伝えません。地図のポップアップから地図へは届かなくなります。`click` とキー操作は外側のリスナーに届きます。
+- `qy-swiper` は、利用側が付けていなければ `tabindex`・`role="region"`・`aria-roledescription`・`aria-label` を自分に付けます。
+- `qy-viewer.open(url, type, attributes)` と 1.x の形で呼ぶと `TypeError` で reject されます（待たなければ未処理の reject）。
+- three.js と Spark を内包するため UMD は約 3.4 MB です（1.x は約 1.0 MB）。パノラマの表示には WebGL 2 が要ります。
 
 ## エコシステム
 

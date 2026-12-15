@@ -11,30 +11,50 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 ### 日本語
 
 #### 2.0 の破壊的変更
-- `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、CSS 変数は維持する。
+- `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` は維持する。`qy-viewer.swiper` プロパティは削除した。
 - カルーセルと画像・360 度ビューアを Chuci の実装へ替え、Gaussian の描画を Spark へ移した。Swiper・viewer.js・gsplat・A-Frame を使わず、three.js を同梱し、Spark は必要時に読み込む。
 - `youtube` 種別は YouTube の動画だけを表示する。以前は YouTube と判定できない HTTPS ページもそのまま枠に表示していた。
+- ビューアのイベント `close`・`navigate-prev`・`navigate-next`（1.x では `qy-viewer` の外まで届いていた）は出なくなった。`cc-viewer-close`・`cc-viewer-index-change` を使う。
+- CSS 変数 `--cc-viewer-z-index-each` と Swiper の `--swiper-*` は読まなくなった。
+- `thumbnail-url` のないスライドは、元メディアを fetch してサムネイルを自動で作り、IndexedDB に最大 50 MB 保存する（YouTube は `i.ytimg.com` から取得）。`qy-swiper` に `auto-thumbnail="false"` を付けると止まる。
+- `qy-swiper` は pointer 系のイベントを部品の外へ、`wheel` をスライドの外へ伝えない（地図のポップアップから地図へ届かない）。`click` とキー操作は伝わる。
+- `qy-swiper` は、利用側が付けていなければ `tabindex`・`role="region"`・`aria-roledescription`・`aria-label` を自分に付ける。
+- `qy-viewer.open` を 1.x の形で呼ぶと `TypeError` で reject される（`async` なので待たなければ未処理の reject）。
+- UMD が約 1.0 MB から約 3.4 MB になった（three.js と Spark を内包）。パノラマの表示には WebGL 2 が要る。
 
 #### 2.0 の追加
 - `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
+- Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・全体を収める・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
+- `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
 
 #### 2.0 の修正
 - 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
-- Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。
+- Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。`show-texture` の読み方と動画の `fit-to-container` は 1.x と同じ。
+- デモの地図のポップアップ（Leaflet・OpenLayers・MapLibre・renewal-demo）を、幅 390・360px でも前後ボタンと点が見える幅に収めた。
 
 ### English
 
 #### 2.0 breaking changes
-- Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and CSS variables remain compatible.
+- Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color` remain compatible. The `qy-viewer.swiper` property was removed.
 - Replaced the carousel and image/panorama viewers with Chuci's implementations and moved Gaussian rendering to Spark. Removed Swiper, viewer.js, gsplat, and A-Frame; three.js is bundled and Spark loads on demand.
 - The `youtube` type now displays YouTube videos only. Previously it embedded other HTTPS pages directly in the frame.
+- The viewer events `close`, `navigate-prev`, and `navigate-next` (which reached listeners outside `qy-viewer` in 1.x) are no longer fired. Use `cc-viewer-close` and `cc-viewer-index-change`.
+- The CSS custom properties `--cc-viewer-z-index-each` and Swiper's `--swiper-*` are no longer read.
+- Slides without `thumbnail-url` get automatic thumbnails: the source media is fetched and the results are stored in IndexedDB (up to 50 MB); YouTube thumbnails come from `i.ytimg.com`. Add `auto-thumbnail="false"` to `qy-swiper` to turn this off.
+- `qy-swiper` keeps pointer events inside the component and `wheel` inside the slides, so they no longer reach the map behind a popup. `click` and keyboard events still propagate.
+- Unless the page sets them, `qy-swiper` adds `tabindex`, `role="region"`, `aria-roledescription`, and `aria-label` to itself.
+- Calling `qy-viewer.open` the 1.x way rejects with a `TypeError` (an unhandled rejection if not awaited, because the method is `async`).
+- The UMD build grew from about 1.0 MB to about 3.4 MB (three.js and Spark are bundled). Panorama viewing requires WebGL 2.
 
 #### 2.0 added
 - Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
+- Inherited the Chuci 2.0 viewer controls: image zoom, fit, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
+- `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
 
 #### 2.0 fixed
 - The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
-- Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view.
+- Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view. `show-texture` values and video `fit-to-container` are read as in 1.x.
+- The demo map popups (Leaflet, OpenLayers, MapLibre, renewal demo) fit at 390 and 360 px wide, keeping the navigation buttons and dots visible.
 
 ## [1.1.2] - 2026-12-07
 

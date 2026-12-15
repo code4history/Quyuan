@@ -47,7 +47,7 @@ A template renders on the main thread and Quyuan sets no limit on its time or it
 <!-- release-pinned:start -->
 > **Current release: `1.1.2`**. This block is the only place in
 > this repository that carries a release version; everything outside it is
-> written against the 1.0 release.
+> written against the 2.0 release.
 > npm: [`@c4h/quyuan`](https://www.npmjs.com/package/@c4h/quyuan)
 > [![npm](https://img.shields.io/npm/v/@c4h/quyuan)](https://www.npmjs.com/package/@c4h/quyuan)
 
@@ -170,6 +170,14 @@ pnpm run build
 pnpm test           # Run tests
 pnpm run test:e2e   # Run E2E tests
 ```
+
+Until Chuci 2.0 is published to npm, the development dependency is
+`link:../Chuci`: clone [Chuci](https://github.com/code4history/Chuci) next to
+this repository. CI (`ci.yml`) and the demo deployment (`deploy.yml`) place the
+sibling Chuci the same way. The release tools remove the step from `ci.yml`
+only. The `deploy.yml` step reads the `link:` path from `package.json` and does
+nothing once the dependency is an npm version; remove it after the dependency
+goes back to npm.
 <!-- release-pinned:end -->
 
 <!-- SECTION 6: Prerequisites -->
@@ -218,6 +226,13 @@ not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
 - The `youtube` type displays YouTube videos only. Slides that pointed it at other pages now show an error.
 - Gaussian `camera-position` / `camera-target` and 3D model `show-texture` / `fit-to-container` now take effect. Check how data that carried these previously ignored attributes looks.
 - If your page sets a CSP, add the sources listed under "Content Security Policy".
+- `qy-viewer.swiper` was removed. The viewer no longer fires `close`, `navigate-prev`, or `navigate-next` (in 1.x they reached listeners outside `qy-viewer`); use `cc-viewer-close` and `cc-viewer-index-change`.
+- `--cc-viewer-z-index-each` and the `--swiper-*` CSS properties are no longer read; use `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color`.
+- Slides without `thumbnail-url` get automatic thumbnails (the source media is fetched and stored in IndexedDB up to 50 MB; YouTube thumbnails come from `i.ytimg.com`). Add `auto-thumbnail="false"` to `qy-swiper` to turn this off.
+- `qy-swiper` keeps pointer events (`pointerdown` and friends) inside the component and `wheel` inside the slides, so map popups no longer pass them to the map. `click` and keyboard events still reach outer listeners.
+- `qy-swiper` adds `tabindex`, `role="region"`, `aria-roledescription`, and `aria-label` unless the page sets them.
+- Calling `qy-viewer.open(url, type, attributes)` the 1.x way rejects with a `TypeError` (an unhandled rejection if not awaited).
+- The UMD build is about 3.4 MB (about 1.0 MB in 1.x) because three.js and Spark are bundled; panorama viewing requires WebGL 2.
 
 ## Ecosystem
 
