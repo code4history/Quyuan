@@ -102,3 +102,26 @@ for (const [width, height] of [[1280, 800], [390, 844], [360, 800], [844, 390]])
     }
   });
 }
+
+// MapLibre の地点の印が描かれ、印を押すとポップアップが開く。
+// maplibre-gl 6 は worker を相対 URL で読むので、vite が worker を束ねないと GeoJSON が読まれず、誤りも出さずに印が消える
+test('maplibre draws the place markers and a click on one opens its popup', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/maplibre.html');
+  await page.waitForFunction(() => 'quyuanDemo' in window, undefined, { timeout: 30_000 });
+  type Demo = { quyuanDemo: { map: import('maplibre-gl').Map } };
+  await page.waitForFunction(
+    () => (window as unknown as Demo).quyuanDemo.map.queryRenderedFeatures({ layers: ['places'] }).length === 5,
+    undefined,
+    { timeout: SLOW },
+  );
+  const point = await page.evaluate(() => {
+    const map = (window as unknown as Demo).quyuanDemo.map;
+    const feature = map.queryRenderedFeatures({ layers: ['places'] })[0];
+    const p = map.project((feature.geometry as GeoJSON.Point).coordinates as [number, number]);
+    const rect = map.getCanvas().getBoundingClientRect();
+    return { x: rect.left + p.x, y: rect.top + p.y };
+  });
+  await page.mouse.click(point.x, point.y);
+  await expect(page.locator('.maplibregl-popup qy-swiper').first()).toBeVisible({ timeout: SLOW });
+});

@@ -159,6 +159,8 @@ texture), and video `fit-to-container` works as in 1.x.
   `--swiper-*` properties are no longer read. Use `--qy-viewer-z-index` (or
   Chuci's `--cc-viewer-z-index`) and `--cc-slider-theme-color` /
   `--cc-slider-navigation-color`.
+- **Carousel background.** Changed from white to black (`#000`). Set
+  `--cc-slider-background: white` to restore the old look.
 - **Automatic thumbnails.** Slides without `thumbnail-url` now show generated
   thumbnails: the source media is fetched (the server must allow CORS), results
   are stored in IndexedDB (`chuci-thumbnails`, up to 50 MB), and YouTube
@@ -317,6 +319,7 @@ If the host page sets a CSP, add the source expressions needed by the features y
 qy-swiper {
   --cc-slider-theme-color: #007aff;
   --cc-slider-navigation-color: #007aff;
+  --cc-slider-background: #000;
 }
 
 qy-viewer {

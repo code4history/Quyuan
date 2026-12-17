@@ -1,5 +1,9 @@
+/// <reference types="vite/client" />
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'maplibre-gl';
+// maplibre-gl 6 は既定では worker を自分の置き場所から相対 URL で読む。vite の事前バンドル（開発）や
+// build（配備）ではその場所に worker が無く、GeoJSON の印が誤りを出さずに描かれない。worker を vite に束ねさせて渡す
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { Feature, FeatureCollection, Point } from 'geojson';
 import result from './quyuan';
 
@@ -11,6 +15,8 @@ interface CustomProperties {
   icon: string;
   popup_html: string;
 }
+
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 const main = async () => {
   const map = new maplibregl.Map({

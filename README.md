@@ -228,6 +228,7 @@ not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
 - If your page sets a CSP, add the sources listed under "Content Security Policy".
 - `qy-viewer.swiper` was removed. The viewer no longer fires `close`, `navigate-prev`, or `navigate-next` (in 1.x they reached listeners outside `qy-viewer`); use `cc-viewer-close` and `cc-viewer-index-change`.
 - `--cc-viewer-z-index-each` and the `--swiper-*` CSS properties are no longer read; use `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color`.
+- The carousel background is now black (`#000`). Set `--cc-slider-background: white` to restore the old look.
 - Slides without `thumbnail-url` get automatic thumbnails (the source media is fetched and stored in IndexedDB up to 50 MB; YouTube thumbnails come from `i.ytimg.com`). Add `auto-thumbnail="false"` to `qy-swiper` to turn this off.
 - `qy-swiper` keeps pointer events (`pointerdown` and friends) inside the component and `wheel` inside the slides, so map popups no longer pass them to the map. `click` and keyboard events still reach outer listeners.
 - `qy-swiper` adds `tabindex`, `role="region"`, `aria-roledescription`, and `aria-label` unless the page sets them.

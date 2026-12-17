@@ -16,6 +16,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `youtube` 種別は YouTube の動画だけを表示する。以前は YouTube と判定できない HTTPS ページもそのまま枠に表示していた。
 - ビューアのイベント `close`・`navigate-prev`・`navigate-next`（1.x では `qy-viewer` の外まで届いていた）は出なくなった。`cc-viewer-close`・`cc-viewer-index-change` を使う。
 - CSS 変数 `--cc-viewer-z-index-each` と Swiper の `--swiper-*` は読まなくなった。
+- スライダーの背景を白から黒（`#000`）に変えた（Chuci 2.0 に追随）。白に戻すには `--cc-slider-background: white` を指定する。
 - `thumbnail-url` のないスライドは、元メディアを fetch してサムネイルを自動で作り、IndexedDB に最大 50 MB 保存する（YouTube は `i.ytimg.com` から取得）。`qy-swiper` に `auto-thumbnail="false"` を付けると止まる。
 - `qy-swiper` は pointer 系のイベントを部品の外へ、`wheel` をスライドの外へ伝えない（地図のポップアップから地図へ届かない）。`click` とキー操作は伝わる。
 - `qy-swiper` は、利用側が付けていなければ `tabindex`・`role="region"`・`aria-roledescription`・`aria-label` を自分に付ける。
@@ -40,6 +41,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - The `youtube` type now displays YouTube videos only. Previously it embedded other HTTPS pages directly in the frame.
 - The viewer events `close`, `navigate-prev`, and `navigate-next` (which reached listeners outside `qy-viewer` in 1.x) are no longer fired. Use `cc-viewer-close` and `cc-viewer-index-change`.
 - The CSS custom properties `--cc-viewer-z-index-each` and Swiper's `--swiper-*` are no longer read.
+- The carousel background changed from white to black (`#000`), following Chuci 2.0. Set `--cc-slider-background: white` to restore the old look.
 - Slides without `thumbnail-url` get automatic thumbnails: the source media is fetched and the results are stored in IndexedDB (up to 50 MB); YouTube thumbnails come from `i.ytimg.com`. Add `auto-thumbnail="false"` to `qy-swiper` to turn this off.
 - `qy-swiper` keeps pointer events inside the component and `wheel` inside the slides, so they no longer reach the map behind a popup. `click` and keyboard events still propagate.
 - Unless the page sets them, `qy-swiper` adds `tabindex`, `role="region"`, `aria-roledescription`, and `aria-label` to itself.

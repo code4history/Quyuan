@@ -12,8 +12,6 @@
             "path": "./assets/chikubushima.jpg",
             "shootingDate": "2009-12-12T15:00:00",
             "description": "竹生島神社建営碑",
-            "mid_thumbnail": "./assets/chikubushima.jpg",
-            "small_thumbnail": "./assets/chikubushima.jpg",
             "image_type": "image"
           }
         ]
@@ -37,8 +35,6 @@
             "path": "https://www.youtube.com/embed/fmWTtrnb0CA",
             "shootingDate": "2024-01-01T00:00:00",
             "description": "茂林寺・分福茶釜ゆかりの寺",
-            "mid_thumbnail": "https://img.youtube.com/vi/fmWTtrnb0CA/hqdefault.jpg",
-            "small_thumbnail": "https://img.youtube.com/vi/fmWTtrnb0CA/hqdefault.jpg",
             "image_type": "youtube"
           }
         ]
@@ -62,8 +58,6 @@
             "path": "./assets/TatebayashiStation.jpg",
             "shootingDate": "2009-12-12T15:00:00",
             "description": "新館林駅舎",
-            "mid_thumbnail": "./assets/TatebayashiStation.jpg",
-            "small_thumbnail": "./assets/TatebayashiStation.jpg",
             "image_type": "image"
           }
         ]
@@ -87,16 +81,12 @@
             "path": "./assets/azumaya_panorama1.png",
             "shootingDate": "2009-12-12T15:00:00",
             "description": "つつじが丘公園 東屋 外部",
-            "mid_thumbnail": "./assets/azumaya_panorama1.png",
-            "small_thumbnail": "./assets/azumaya_panorama1.png",
             "image_type": "panorama"
           },
           {
             "path": "./assets/azumaya_panorama2.png",
             "shootingDate": "2009-12-12T15:00:00",
             "description": "つつじが丘公園 東屋 内部",
-            "mid_thumbnail": "./assets/azumaya_panorama2.png",
-            "small_thumbnail": "./assets/azumaya_panorama2.png",
             "image_type": "panorama"
           }
         ]
@@ -118,14 +108,12 @@
         "images": [
           {
             "path": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
-            "mid_thumbnail": "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400",
             "image_type": "video",
             "description": "MP4 Video (fit-to-container)",
             "fit_to_container": true
           },
           {
             "path": "https://t.tilemap.jp/3ddata/okuman.obj",
-            "mid_thumbnail": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400",
             "material_url": "https://t.tilemap.jp/3ddata/okuman.mtl",
             "image_type": "3dmodel",
             "description": "3D OBJ/MTL Model (Debug Mode)",
@@ -135,7 +123,6 @@
           },
           {
             "path": "https://t.tilemap.jp/3ddata/okuman.splat",
-            "mid_thumbnail": "https://images.unsplash.com/photo-1633613286991-611fe299c4be?w=400",
             "image_type": "gaussian",
             "description": "Gaussian Splatting Model",
             "debug_mode": true

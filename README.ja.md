@@ -224,6 +224,7 @@ gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドで�
 - CSP を設定しているページは、「Content Security Policy」の許可を追加してください。
 - `qy-viewer.swiper` は削除しました。ビューアは `close`・`navigate-prev`・`navigate-next` を出しません（1.x では `qy-viewer` の外まで届いていました）。`cc-viewer-close`・`cc-viewer-index-change` を使ってください。
 - CSS 変数 `--cc-viewer-z-index-each` と `--swiper-*` は読みません。`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` を使ってください。
+- スライダーの背景は黒（`#000`）になりました。白に戻すには `--cc-slider-background: white` を指定します。
 - `thumbnail-url` のないスライドはサムネイルを自動で作ります（元メディアを fetch し、IndexedDB に最大 50 MB 保存し、YouTube は `i.ytimg.com` から取得）。止めるには `qy-swiper` に `auto-thumbnail="false"` を付けます。
 - `qy-swiper` は pointer 系のイベント（`pointerdown` など）を部品の外へ、`wheel` をスライドの外へ伝えません。地図のポップアップから地図へは届かなくなります。`click` とキー操作は外側のリスナーに届きます。
 - `qy-swiper` は、利用側が付けていなければ `tabindex`・`role="region"`・`aria-roledescription`・`aria-label` を自分に付けます。

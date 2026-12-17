@@ -153,6 +153,8 @@ UMD・CDN ビルドは別チャンクを読み込まず、Spark を内包して�
 - **CSS 変数。** `--cc-viewer-z-index-each` と Swiper の `--swiper-*` は読みません。
   `--qy-viewer-z-index`（または Chuci の `--cc-viewer-z-index`）と
   `--cc-slider-theme-color`・`--cc-slider-navigation-color` を使ってください。
+- **スライダーの背景。** 白から黒（`#000`）に変わりました。白に戻すには
+  `--cc-slider-background: white` を指定します。
 - **サムネイルの自動生成。** `thumbnail-url` のないスライドは、生成したサムネイルを
   表示します。元メディアを fetch し（配信元に CORS の許可が要る）、IndexedDB の
   `chuci-thumbnails` に最大 50 MB 保存し、YouTube は `https://i.ytimg.com` から
@@ -303,6 +305,7 @@ await appendSlideWithThumbnail(swiper, slide, storeBlob, controller.signal);
 qy-swiper {
   --cc-slider-theme-color: #007aff;
   --cc-slider-navigation-color: #007aff;
+  --cc-slider-background: #000;
 }
 
 qy-viewer {
