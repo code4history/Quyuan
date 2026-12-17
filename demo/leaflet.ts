@@ -25,6 +25,7 @@ const main = async () => {
   const data = await result();
   console.log('[leaflet.ts] Data received:', data);
   
+  const markers: L.Marker[] = [];
   data.features.forEach((feature:any, index: number) => {
     console.log(`[leaflet.ts] Feature ${index}:`, {
       name: feature.properties.name,
@@ -46,8 +47,11 @@ const main = async () => {
         }
       ).bindPopup(feature.result.html);
       marker.addTo(mymap);
+      markers.push(marker);
     }
   });
+  // 試験（e2e）から n 番目の地点のポップアップを開くための入口。地図の画素を当てずに開ける
+  (window as any).quyuanDemo = { map: mymap, openPopup: (i: number) => markers[i]?.openPopup() };
 };
 
 main().catch(error => {

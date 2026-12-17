@@ -18,7 +18,7 @@ const result = async () => {
           {% for image in images %}
             <qy-swiper-slide 
               image-url="{{ image.path }}" 
-              thumbnail-url="{{ image.mid_thumbnail }}" 
+              {% if image.mid_thumbnail %}thumbnail-url="{{ image.mid_thumbnail }}"{% endif %}
               image-type="{{ image.image_type }}" 
               caption="{{ image.description }}"
               {% if image.material_url %}material-url="{{ image.material_url }}"{% endif %}

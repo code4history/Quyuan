@@ -19,8 +19,9 @@ html, body {
   border: 1px solid #cccccc;
   bottom: 12px;
   left: -50px;
-  min-width: 400px;
-  max-width: 500px;
+  /* 狭い画面でも、前後ボタンと n / N が見える幅に収める（autoPan が画面の中へ動かす） */
+  box-sizing: border-box;
+  width: min(430px, calc(100vw - 40px));
 }
 
 .ol-popup:after, .ol-popup:before {

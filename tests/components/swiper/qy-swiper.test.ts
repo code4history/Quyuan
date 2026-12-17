@@ -93,10 +93,10 @@ describe('qy-swiper', () => {
     const shadowRoot = swiper?.shadowRoot
     expect(shadowRoot).toBeDefined()
 
-    const swiperSlides = shadowRoot?.querySelectorAll('.swiper-slide')
+    const swiperSlides = shadowRoot?.querySelectorAll('.cc-slide')
     expect(swiperSlides?.length).toBeGreaterThan(0)
 
-    const caption = shadowRoot?.querySelector('.slider-caption')
+    const caption = shadowRoot?.querySelector('#caption .cc-bar-caption')
     expect(caption?.textContent).toBe('Test caption')
   })
 
@@ -118,8 +118,6 @@ describe('qy-swiper', () => {
 
     // Mock qy-viewer creation
     const mockViewer = {
-      setSwiper: vi.fn(),
-      setCurrentSlideIndex: vi.fn(),
       open: vi.fn()
     }
 
@@ -139,17 +137,59 @@ describe('qy-swiper', () => {
       customElements.define('qy-viewer', class extends HTMLElement { })
     }
 
-    await swiper.openViewer('image1.jpg', 'image', 0)
+    await swiper.openViewer(0)
 
-    // Wait for async operations
-    await new Promise(resolve => setTimeout(resolve, 150))
-
-    expect(mockViewer.setSwiper).toHaveBeenCalledWith(swiper)
-    expect(mockViewer.setCurrentSlideIndex).toHaveBeenCalledWith(0)
-    expect(mockViewer.open).toHaveBeenCalledWith('image1.jpg', 'image', expect.any(Object))
+    expect(mockViewer.open).toHaveBeenCalledWith([
+      {
+        url: 'image1.jpg',
+        type: 'image',
+        thumbnailUrl: 'thumb1.jpg',
+        caption: '',
+        fitToContainer: false,
+        debugMode: false
+      }
+    ], 0, { loop: false })
 
     // Restore createElement
     document.createElement = originalCreateElement
+  })
+
+  it('keeps timers, observers and handlers off while disconnected', async () => {
+    vi.useFakeTimers()
+    const observe = vi.fn()
+    vi.stubGlobal('ResizeObserver', class { observe = observe; disconnect() {} })
+    try {
+      const swiper = document.createElement('qy-swiper')
+      swiper.setAttribute('autoplay', '')
+      const wrapper = document.createElement('div')
+      const slide = () => {
+        const node = document.createElement('qy-swiper-slide')
+        node.setAttribute('thumbnail-url', 'thumb.jpg')
+        return node
+      }
+      wrapper.append(slide(), slide())
+      swiper.append(wrapper)
+      container.append(swiper)
+      expect(vi.getTimerCount()).toBe(1)
+      swiper.remove()
+      const observations = observe.mock.calls.length
+      swiper.toggleAttribute('has-thumb')
+      await Promise.resolve()
+      expect(observe).toHaveBeenCalledTimes(observations)
+      expect(vi.getTimerCount()).toBe(0)
+      swiper.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }))
+      expect(swiper.index).toBe(0)
+
+      container.append(swiper)
+      expect(vi.getTimerCount()).toBe(1)
+      wrapper.lastElementChild!.remove()
+      await Promise.resolve()
+      expect(swiper.shadowRoot!.querySelectorAll('.cc-slide')).toHaveLength(1)
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.unstubAllGlobals()
+      vi.useRealTimers()
+    }
   })
 
   it('should re-render when slides are added dynamically', async () => {
@@ -174,7 +214,7 @@ describe('qy-swiper', () => {
     expect(swiper.slides.length).toBe(1)
 
     // Check if slide is rendered in shadow DOM
-    const shadowSlides = swiper.shadowRoot?.querySelectorAll('.swiper-slide')
+    const shadowSlides = swiper.shadowRoot?.querySelectorAll('.cc-slide')
     expect(shadowSlides?.length).toBeGreaterThan(0)
   })
 })

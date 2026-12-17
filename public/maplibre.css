@@ -11,9 +11,11 @@ html, body {
 }
 
 .maplibregl-popup-content {
-  min-width: 400px;
-  max-width: 500px;
-  max-height: 300px;
+  /* 狭い画面でも、前後ボタンと n / N が見える幅に収める */
+  box-sizing: border-box;
+  width: min(418px, calc(100vw - 40px));
+  /* 高さは中身に合わせる（最後の行まで見せる）。画面より高いとき（横向きのスマートフォンなど）だけ中で縦に送る */
+  max-height: calc(100vh - 40px);
   overflow: auto;
   border-radius: 6px;
   padding: 9px;

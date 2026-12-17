@@ -12,8 +12,8 @@ html, body {
 
 .leaflet-popup-content {
   margin: 9px;
-  min-width: 400px !important;
-  max-width: 500px !important;
+  /* Leaflet は width を style に書くので !important で上書きする。狭い画面では画面の幅に収める */
+  width: min(400px, calc(100vw - 60px)) !important;
   max-height: 300px;
   overflow: auto;
 }
