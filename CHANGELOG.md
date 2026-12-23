@@ -4,15 +4,18 @@
 
 ## [Unreleased]
 
-2.0.0 として公開する予定の変更です。1.x からの移行の手順は [docs/api/quyuan.ja.md](docs/api/quyuan.ja.md) を参照してください。
+2.0.0 として公開する予定の変更です。1.x からの移行の手順は [docs/api/quyuan.ja.md](https://github.com/code4history/Quyuan/blob/master/docs/api/quyuan.ja.md#20-への移行) を参照してください。
 
-Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyuan.md](docs/api/quyuan.md).
+Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyuan.md](https://github.com/code4history/Quyuan/blob/master/docs/api/quyuan.md#migrating-to-20).
 
 ### 日本語
 
 #### 2.0 の破壊的変更
-- `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` は維持する。`qy-viewer.swiper` プロパティは削除した。
+- テンプレートだけの入口（`@c4h/quyuan/template`・`dist/template.js`）は 1.1.2 と同じで、破壊的変更はない。
+- `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-viewer.swiper` プロパティは削除した。
+- 変わらないもの: `qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` は維持する。
 - カルーセルと画像・360 度ビューアを Chuci の実装へ替え、Gaussian の描画を Spark へ移した。Swiper・viewer.js・gsplat・A-Frame を使わず、three.js を同梱し、Spark は必要時に読み込む。
+- ES モジュール版（`dist/quyuan.js`）は入口だけ（数百バイト）になり、本体は `dist/index-*.js`、Gaussian の描画は必要時に読む `dist/gaussian-renderer-*.js` に分かれた。ファイル名のハッシュは版ごとに変わる。`dist/quyuan.js` だけを置く配り方は動かないので、移行するときは `dist/` の全ファイルをまとめて同じ場所に置く（版を上げるたびに古い chunk と入れ替える）。テンプレートだけの入口（`@c4h/quyuan/template`・`dist/template.js`）と UMD 版は 1 ファイルのまま。
 - `youtube` 種別は YouTube の動画だけを表示する。以前は YouTube と判定できない HTTPS ページもそのまま枠に表示していた。
 - ビューアのイベント `close`・`navigate-prev`・`navigate-next`（1.x では `qy-viewer` の外まで届いていた）は出なくなった。`cc-viewer-close`・`cc-viewer-index-change` を使う。
 - CSS 変数 `--cc-viewer-z-index-each` と Swiper の `--swiper-*` は読まなくなった。
@@ -24,6 +27,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - UMD が約 1.0 MB から約 3.4 MB になった（three.js と Spark を内包）。パノラマの表示には WebGL 2 が要る。
 
 #### 2.0 の追加
+- npm のパッケージに `CHANGELOG.md` と日本語の README（`README.ja.md`）を入れた。
 - `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
 - Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・画面に合わせる・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
@@ -31,13 +35,18 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 #### 2.0 の修正
 - 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
 - Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。`show-texture` の読み方と動画の `fit-to-container` は 1.x と同じ。
+
+#### デモ
 - デモの地図のポップアップ（Leaflet・OpenLayers・MapLibre・renewal-demo）を、幅 390・360px でも前後ボタンと点が見える幅に収めた。
 
 ### English
 
 #### 2.0 breaking changes
-- Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color` remain compatible. The `qy-viewer.swiper` property was removed.
+- The template-only entry (`@c4h/quyuan/template`, `dist/template.js`) is the same as in 1.1.2, with no breaking changes.
+- Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-viewer.swiper` property was removed.
+- Unchanged: the `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color` remain compatible.
 - Replaced the carousel and image/panorama viewers with Chuci's implementations and moved Gaussian rendering to Spark. Removed Swiper, viewer.js, gsplat, and A-Frame; three.js is bundled and Spark loads on demand.
+- The ES module build (`dist/quyuan.js`) is now only the entry (a few hundred bytes); the code is in `dist/index-*.js`, and Gaussian rendering is in `dist/gaussian-renderer-*.js`, loaded on demand. The file names carry a hash that changes between versions. Serving `dist/quyuan.js` alone no longer works: when upgrading, deploy every file in `dist/` together in the same place, and replace the old chunks on each upgrade. The template-only entry (`@c4h/quyuan/template`, `dist/template.js`) and the UMD build are still one file each.
 - The `youtube` type now displays YouTube videos only. Previously it embedded other HTTPS pages directly in the frame.
 - The viewer events `close`, `navigate-prev`, and `navigate-next` (which reached listeners outside `qy-viewer` in 1.x) are no longer fired. Use `cc-viewer-close` and `cc-viewer-index-change`.
 - The CSS custom properties `--cc-viewer-z-index-each` and Swiper's `--swiper-*` are no longer read.
@@ -49,6 +58,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - The UMD build grew from about 1.0 MB to about 3.4 MB (three.js and Spark are bundled). Panorama viewing requires WebGL 2.
 
 #### 2.0 added
+- The npm package now includes `CHANGELOG.md` and the Japanese README (`README.ja.md`).
 - Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
 - Inherited the Chuci 2.0 viewer controls: image zoom, fit to screen, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
@@ -56,6 +66,8 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 #### 2.0 fixed
 - The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
 - Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view. `show-texture` values and video `fit-to-container` are read as in 1.x.
+
+#### Demo
 - The demo map popups (Leaflet, OpenLayers, MapLibre, renewal demo) fit at 390 and 360 px wide, keeping the navigation buttons and dots visible.
 
 ## [1.1.2] - 2026-12-07
