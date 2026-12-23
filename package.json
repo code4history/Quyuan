@@ -8,6 +8,16 @@
   "module": "./dist/quyuan.js",
   "browser": "./dist/quyuan.umd.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "./dist/quyuan.js",
+    "./dist/quyuan.umd.js",
+    "./dist/index-*.js",
+    "./dist/gaussian-renderer-*.js",
+    "./src/index.ts",
+    "./src/qy-quyuan.ts",
+    "./src/components/**",
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -38,12 +48,13 @@
     "typecheck": "tsc --noEmit --allowImportingTsExtensions",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:dist": "vitest run tests/dist-side-effects.test.ts",
     "coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:ci": "playwright test --config=playwright-ci.config.ts",
     "lint": "eslint src tests",
-    "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
+    "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:dist"
   },
   "dependencies": {
     "nunjucks": "^3.2.4"

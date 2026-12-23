@@ -15,7 +15,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `@c4h/chuci` の optional peer 依存を `^2.0.0` へ更新し、自前のカルーセルと統一ビューアへ追随した。`qy-viewer.open(url, type, attributes)` は `open(items, index, { loop })` に、`qy-swiper.openViewer(imageUrl, imageType, slideIndex)` は `openViewer(index)` に変更した。Chuci のメディア別 `cc-viewer-*` 要素・`setSwiper`・`setCurrentSlideIndex`・`cc-swiper.slider` はなくなり、`qy-swiper` のスライド変更イベントは `slidechange` ではなく `cc-swiper-index-change`（`detail.index`）を使う。`qy-viewer.swiper` プロパティは削除した。
 - 変わらないもの: `qy-swiper`・`qy-swiper-slide`・`qy-viewer` のタグ、スライド属性、`currenttype`・`currentslideindex`、`--qy-viewer-z-index`・`--cc-slider-theme-color`・`--cc-slider-navigation-color` は維持する。
 - カルーセルと画像・360 度ビューアを Chuci の実装へ替え、Gaussian の描画を Spark へ移した。Swiper・viewer.js・gsplat・A-Frame を使わず、three.js を同梱し、Spark は必要時に読み込む。
-- ES モジュール版（`dist/quyuan.js`）は入口だけ（数百バイト）になり、本体は `dist/index-*.js`、Gaussian の描画は必要時に読む `dist/gaussian-renderer-*.js` に分かれた。ファイル名のハッシュは版ごとに変わる。`dist/quyuan.js` だけを置く配り方は動かないので、移行するときは `dist/` の全ファイルをまとめて同じ場所に置く（版を上げるたびに古い chunk と入れ替える）。テンプレートだけの入口（`@c4h/quyuan/template`・`dist/template.js`）と UMD 版は 1 ファイルのまま。
+- ES モジュール版（`dist/quyuan.js`）は入口だけ（数百バイト）になり、本体は `dist/index-*.js`、テンプレートの部分（Nunjucks）は `dist/template-engine-*.js`、Gaussian の描画は必要時に読む `dist/gaussian-renderer-*.js` に分かれた。ファイル名のハッシュは版ごとに変わる。`dist/quyuan.js` だけを置く配り方は動かないので、移行するときは `dist/` の全ファイルをまとめて同じ場所に置く（版を上げるたびに古い chunk と入れ替える）。テンプレートだけの入口（`@c4h/quyuan/template`・`dist/template.js`）と UMD 版は 1 ファイルのまま。
 - `youtube` 種別は YouTube の動画だけを表示する。以前は YouTube と判定できない HTTPS ページもそのまま枠に表示していた。
 - ビューアのイベント `close`・`navigate-prev`・`navigate-next`（1.x では `qy-viewer` の外まで届いていた）は出なくなった。`cc-viewer-close`・`cc-viewer-index-change` を使う。
 - CSS 変数 `--cc-viewer-z-index-each` と Swiper の `--swiper-*` は読まなくなった。
@@ -33,6 +33,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
 
 #### 2.0 の修正
+- `package.json` に `sideEffects` を宣言し、ES モジュール版のテンプレートの部分を表示部品と別の chunk にした。表示部品だけを読み込む利用側（`import("@c4h/quyuan")` で `qy-swiper` などを登録するだけ）を Vite・Rollup で bundle すると、テンプレートの部分は丸ごと落ちる（名前空間を丸ごと残す bundler では、Nunjucks とテンプレートを守る関数が揃って入る）。以前は Nunjucks の読み込みが副作用として残り、テンプレートを守る関数だけが落ちた Nunjucks（呼び出し元のない死んだコード）が利用側の配布物に入っていた。
 - 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
 - Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。`show-texture` の読み方と動画の `fit-to-container` は 1.x と同じ。
 
@@ -46,7 +47,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - Updated the optional `@c4h/chuci` peer dependency to `^2.0.0` and adopted its own carousel and unified viewer. Replaced `qy-viewer.open(url, type, attributes)` with `open(items, index, { loop })`, and `qy-swiper.openViewer(imageUrl, imageType, slideIndex)` with `openViewer(index)`. Chuci's media-specific `cc-viewer-*` elements, `setSwiper`, `setCurrentSlideIndex`, and `cc-swiper.slider` are gone. `qy-swiper` now emits `cc-swiper-index-change` (`detail.index`) rather than `slidechange`. The `qy-viewer.swiper` property was removed.
 - Unchanged: the `qy-swiper`, `qy-swiper-slide`, and `qy-viewer` tags, slide attributes, `currenttype` and `currentslideindex`, and `--qy-viewer-z-index`, `--cc-slider-theme-color`, and `--cc-slider-navigation-color` remain compatible.
 - Replaced the carousel and image/panorama viewers with Chuci's implementations and moved Gaussian rendering to Spark. Removed Swiper, viewer.js, gsplat, and A-Frame; three.js is bundled and Spark loads on demand.
-- The ES module build (`dist/quyuan.js`) is now only the entry (a few hundred bytes); the code is in `dist/index-*.js`, and Gaussian rendering is in `dist/gaussian-renderer-*.js`, loaded on demand. The file names carry a hash that changes between versions. Serving `dist/quyuan.js` alone no longer works: when upgrading, deploy every file in `dist/` together in the same place, and replace the old chunks on each upgrade. The template-only entry (`@c4h/quyuan/template`, `dist/template.js`) and the UMD build are still one file each.
+- The ES module build (`dist/quyuan.js`) is now only the entry (a few hundred bytes); the code is in `dist/index-*.js`, the template engine (Nunjucks) is in `dist/template-engine-*.js`, and Gaussian rendering is in `dist/gaussian-renderer-*.js`, loaded on demand. The file names carry a hash that changes between versions. Serving `dist/quyuan.js` alone no longer works: when upgrading, deploy every file in `dist/` together in the same place, and replace the old chunks on each upgrade. The template-only entry (`@c4h/quyuan/template`, `dist/template.js`) and the UMD build are still one file each.
 - The `youtube` type now displays YouTube videos only. Previously it embedded other HTTPS pages directly in the frame.
 - The viewer events `close`, `navigate-prev`, and `navigate-next` (which reached listeners outside `qy-viewer` in 1.x) are no longer fired. Use `cc-viewer-close` and `cc-viewer-index-change`.
 - The CSS custom properties `--cc-viewer-z-index-each` and Swiper's `--swiper-*` are no longer read.
@@ -64,6 +65,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
 
 #### 2.0 fixed
+- Declared `sideEffects` in `package.json` and moved the template code of the ES module build into a chunk of its own. When a consumer that only loads the elements (`import("@c4h/quyuan")` to register `qy-swiper` and the others) is bundled with Vite or Rollup, the template code is now left out entirely (a bundler that keeps the whole namespace includes Nunjucks together with the functions that guard templates). Before, loading Nunjucks stayed in as a side effect, so the consumer's bundle carried a copy of Nunjucks without the functions that guard templates (dead code with no caller).
 - The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
 - Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view. `show-texture` values and video `fit-to-container` are read as in 1.x.
 

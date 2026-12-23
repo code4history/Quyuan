@@ -63,6 +63,10 @@ jobs:
     - name: Build
       run: pnpm run build
     
+    # The tests above read the committed dist; check the side effects of the dist just built as well
+    - name: Check the side effects of the built dist
+      run: pnpm run test:dist
+    
     - name: Install Playwright Browsers
       run: pnpm exec playwright install --with-deps chromium
     
