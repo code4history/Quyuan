@@ -27,6 +27,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - UMD が約 1.0 MB から約 3.4 MB になった（three.js と Spark を内包）。パノラマの表示には WebGL 2 が要る。
 
 #### 2.0 の追加
+- npm のパッケージに `CHANGELOG.md` と日本語の README（`README.ja.md`）を入れた。
 - `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
 - Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・画面に合わせる・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
@@ -57,6 +58,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - The UMD build grew from about 1.0 MB to about 3.4 MB (three.js and Spark are bundled). Panorama viewing requires WebGL 2.
 
 #### 2.0 added
+- The npm package now includes `CHANGELOG.md` and the Japanese README (`README.ja.md`).
 - Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
 - Inherited the Chuci 2.0 viewer controls: image zoom, fit to screen, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).

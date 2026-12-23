@@ -22,7 +22,9 @@
     "dist",
     "src",
     "!src/**/*.test.ts",
-    "README.md"
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20.0.0",
