@@ -35,10 +35,14 @@ const distJs = readdirSync(DIST).filter((file) => file.endsWith('.js'))
 const read = (file: string) => readFileSync(join(DIST, file), 'utf-8')
 
 describe('side effects of the ES build', () => {
-  it('declares every dist file that registers elements as having side effects', () => {
+  it('declares every dist file but the template code as having side effects', () => {
+    // A chunk missing from the list would be dropped by consumers, and the
+    // elements it registers would silently go away
+    const templateOnly = (file: string) => file === 'template.js' || /^template-engine-.*\.js$/.test(file)
+    expect(distJs.filter((file) => !templateOnly(file) && !hasSideEffects(file))).toEqual([])
     const registering = distJs.filter((file) => read(file).includes('customElements.define'))
     expect(registering.length).toBeGreaterThan(0)
-    expect(registering.filter((file) => !hasSideEffects(file))).toEqual([])
+    expect(registering.filter(templateOnly)).toEqual([])
   })
 
   it('keeps the template engine in a chunk without side effects', () => {

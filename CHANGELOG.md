@@ -33,7 +33,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
 
 #### 2.0 の修正
-- `package.json` に `sideEffects` を宣言し、ES モジュール版のテンプレートの部分を表示部品と別の chunk にした。表示部品だけを読み込む利用側（`import("@c4h/quyuan")` で `qy-swiper` などを登録するだけ）の bundler は、テンプレートの部分を丸ごと落とせる。以前は Nunjucks の読み込みが副作用として残り、テンプレートを守る関数だけが落ちた Nunjucks（呼び出し元のない死んだコード）が利用側の配布物に入っていた。
+- `package.json` に `sideEffects` を宣言し、ES モジュール版のテンプレートの部分を表示部品と別の chunk にした。表示部品だけを読み込む利用側（`import("@c4h/quyuan")` で `qy-swiper` などを登録するだけ）を Vite・Rollup で bundle すると、テンプレートの部分は丸ごと落ちる（名前空間を丸ごと残す bundler では、Nunjucks とテンプレートを守る関数が揃って入る）。以前は Nunjucks の読み込みが副作用として残り、テンプレートを守る関数だけが落ちた Nunjucks（呼び出し元のない死んだコード）が利用側の配布物に入っていた。
 - 旧 Chuci が先に登録されたページでも `qy-swiper` からビューアを開けるようにした。DOM から外したスライダーでは監視と自動送りを解除する。
 - Chuci 2.0 へ追随し、Gaussian の `camera-position`・`camera-target`、3D メッシュの `show-texture`・`fit-to-container` が実際の表示へ反映されない問題を修正。`show-texture` の読み方と動画の `fit-to-container` は 1.x と同じ。
 
@@ -65,7 +65,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
 
 #### 2.0 fixed
-- Declared `sideEffects` in `package.json` and moved the template code of the ES module build into a chunk of its own. A bundler that only loads the elements (`import("@c4h/quyuan")` to register `qy-swiper` and the others) can now leave the template code out entirely. Before, loading Nunjucks stayed in as a side effect, so the consumer's bundle carried a copy of Nunjucks without the functions that guard templates (dead code with no caller).
+- Declared `sideEffects` in `package.json` and moved the template code of the ES module build into a chunk of its own. When a consumer that only loads the elements (`import("@c4h/quyuan")` to register `qy-swiper` and the others) is bundled with Vite or Rollup, the template code is now left out entirely (a bundler that keeps the whole namespace includes Nunjucks together with the functions that guard templates). Before, loading Nunjucks stayed in as a side effect, so the consumer's bundle carried a copy of Nunjucks without the functions that guard templates (dead code with no caller).
 - The Quyuan viewer opens from `qy-swiper` even when an older Chuci bundle registered its elements first. Removing a carousel now stops its observers and autoplay.
 - Followed Chuci 2.0 to apply Gaussian `camera-position` and `camera-target`, and 3D model `show-texture` and `fit-to-container`, to the rendered view. `show-texture` values and video `fit-to-container` are read as in 1.x.
 

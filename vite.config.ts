@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, normalizePath } from 'vite';
 import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
 import { readFileSync } from 'fs';
@@ -29,9 +29,9 @@ const removeTsExtensions = () => {
 const TEMPLATE_SOURCES = [
   resolve(__dirname, 'src/template.ts'),
   resolve(__dirname, 'src/utils/qy-template-extractor.ts')
-];
+].map(normalizePath);
 const templateEngineChunk = (id: string): string | undefined => {
-  const file = id.replace(/^\0/, '').split('?')[0];
+  const file = normalizePath(id.replace(/^\0/, '').split('?')[0]);
   if (TEMPLATE_SOURCES.includes(file)) return 'template-engine';
   if (/[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?nunjucks[\\/]/.test(file)) return 'template-engine';
   return undefined;
