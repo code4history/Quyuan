@@ -8,6 +8,16 @@
   "module": "./dist/quyuan.js",
   "browser": "./dist/quyuan.umd.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "./dist/quyuan.js",
+    "./dist/quyuan.umd.js",
+    "./dist/index-*.js",
+    "./dist/gaussian-renderer-*.js",
+    "./src/index.ts",
+    "./src/qy-quyuan.ts",
+    "./src/components/**",
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

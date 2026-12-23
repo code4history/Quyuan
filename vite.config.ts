@@ -23,12 +23,26 @@ const removeTsExtensions = () => {
   };
 };
 
+// テンプレートの部分の module か。Nunjucks の本体（commonjs の包みを含む）と src/template.ts・
+// src/utils/qy-template-extractor.ts。commonjs の共通の helper（\0commonjsHelpers.js）は入れない
+// （表示部品の側も使うので、ここへ入れると表示部品の chunk がこの chunk を読み込む）
+const TEMPLATE_SOURCES = [
+  resolve(__dirname, 'src/template.ts'),
+  resolve(__dirname, 'src/utils/qy-template-extractor.ts')
+];
+const templateEngineChunk = (id: string): string | undefined => {
+  const file = id.replace(/^\0/, '').split('?')[0];
+  if (TEMPLATE_SOURCES.includes(file)) return 'template-engine';
+  if (/[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?nunjucks[\\/]/.test(file)) return 'template-engine';
+  return undefined;
+};
+
 export default defineConfig({
   base: './',
   build: isPackageBuild ? {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
-      formats: ['es', 'umd'],
+      // 形式は rollupOptions.output の配列で決める（ES と UMD）
       name: 'Quyuan',  // UMD global variable name
       fileName: (format) => {
         const baseName = 'quyuan';  // C4H naming convention (no prefix)
@@ -44,12 +58,30 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['lit'],
-      output: {
-        exports: 'named',
-        globals: {
-          lit: 'lit'
+      // ES と UMD を分けて書く（lib.formats の代わり）。ES だけテンプレートの部分を別の chunk にする
+      output: [
+        {
+          format: 'es',
+          exports: 'named',
+          globals: {
+            lit: 'lit'
+          },
+          // テンプレートの部分（Nunjucks と、それを守る関所の関数）を template-engine-*.js にまとめる。
+          // package.json の sideEffects はこの chunk を副作用なしと宣言するので、表示部品だけを使う
+          // 側（import("@c4h/quyuan") で qy-swiper などを登録するだけ）の bundler はこの chunk ごと落とせる。
+          // 同じ chunk に表示部品があると、Nunjucks の読み込みの呼び出しが副作用として残り、
+          // 関所の関数だけが落ちたエンジンが利用者の配布物に入る
+          manualChunks: templateEngineChunk
+        },
+        {
+          format: 'umd',
+          name: 'Quyuan',  // UMD global variable name
+          exports: 'named',
+          globals: {
+            lit: 'lit'
+          }
         }
-      }
+      ]
     },
     copyPublicDir: false  // Prevent public assets from contaminating dist
   } : {
@@ -103,4 +135,4 @@ export default defineConfig({
   define: {
     'import.meta.env.APP_VERSION': JSON.stringify(packageJson.version)
   }
-});
+});
