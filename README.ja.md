@@ -41,7 +41,7 @@ Quyuan は MIT License のオープンソースソフトウェアです。
 ## クイックスタート
 
 <!-- release-pinned:start -->
-> **現在のリリース: `1.1.2`**。このブロックは本リポジトリで唯一
+> **現在のリリース: `2.0.0-rc.1`**。このブロックは本リポジトリで唯一
 > リリース版数を持つ場所です。ブロックの外はすべて 2.0 正式版を前提に
 > 書かれています。
 > npm: [`@c4h/quyuan`](https://www.npmjs.com/package/@c4h/quyuan)
@@ -128,7 +128,7 @@ const result = Quyuan.templateExtractor({ geojson, templates });
 ### CDN（jsDelivr）
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@1.1.2/dist/quyuan.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@c4h/quyuan@2.0.0-rc.1/dist/quyuan.umd.js"></script>
 ```
 
 ### API リファレンス

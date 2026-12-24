@@ -25,8 +25,8 @@ importers:
         version: 3.2.4
     devDependencies:
       '@c4h/chuci':
-        specifier: link:../Chuci
-        version: link:../Chuci
+        specifier: ^2.0.0-rc.1
+        version: 2.0.0-rc.1
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.12.0(supports-color@7.2.0))
@@ -148,6 +148,10 @@ packages:
   '@bramus/specificity@2.4.3':
     resolution: {integrity: sha512-0GEz8qJWokkUVYQYRukmkSHIFNoBH8QTreeHrAFbvz1XFYc3Y+puhMs8PQ5x8GNugiC2l5jvDBXKLbBIByeSBw==}
     hasBin: true
+
+  '@c4h/chuci@2.0.0-rc.1':
+    resolution: {integrity: sha512-k8i29X2pmveovCB2JsWxKCbgrI2sW7YBxkXRqZxWan8EchkeQ1jpYdGUen2lCt3WtAK2DExzubgCU6NwPk4oZw==}
+    engines: {pnpm: '>=9.0.0'}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1679,6 +1683,8 @@ snapshots:
   '@bramus/specificity@2.4.3':
     dependencies:
       css-tree: 3.2.1
+
+  '@c4h/chuci@2.0.0-rc.1': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:

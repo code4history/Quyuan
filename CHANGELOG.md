@@ -2,7 +2,7 @@
 
 このプロジェクトの主な変更を記録します。版数は [Semantic Versioning](https://semver.org/) に従います。
 
-## [Unreleased]
+## [2.0.0-rc.1] - 2026-12-24
 
 2.0.0 として公開する予定の変更です。1.x からの移行の手順は [docs/api/quyuan.ja.md](https://github.com/code4history/Quyuan/blob/master/docs/api/quyuan.ja.md#20-への移行) を参照してください。
 
