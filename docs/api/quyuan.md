@@ -73,10 +73,10 @@ templates and passes them to Chuci.
 | Attribute | Meaning |
 |---|---|
 | `image-url` | URL of the full media (required). |
-| `image-type` | `image`, `panorama`, `youtube`, `video`, `3dmodel`, or `gaussian` (required). Unknown values are treated as `image`. |
+| `image-type` | `image`, `panorama`, `youtube`, `video`, `3dmodel`, or `gaussian` (required). Unknown values are treated as `image`. A `3dmodel` is glTF 2.0 (`.glb`, `.gltf`) or OBJ (`.obj`): the format comes from the URL extension, or from the Content-Type or the first bytes when the extension does not say. glTF compressed with Draco or KTX2 cannot be read (an error is shown). |
 | `thumbnail-url` | Explicit thumbnail URL. It takes precedence over cached and generated thumbnails. |
 | `caption` | Caption shown in the carousel and viewer. |
-| `material-url` | MTL material URL for a `3dmodel`. |
+| `material-url` | MTL material URL for an OBJ `3dmodel` (not used for glTF). |
 | `camera-position` | Initial camera position as `"x,y,z"` for `3dmodel` and `gaussian`. |
 | `camera-target` | Initial camera target as `"x,y,z"` for `3dmodel` and `gaussian`. |
 | `show-texture` | 3D model texture. Absent or `"true"` shows it; any other value (including `""` and `"false"`) hides it, as in 1.x. The setting is honored when the viewer opens. |

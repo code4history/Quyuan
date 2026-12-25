@@ -31,6 +31,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - `thumbnail-url` がない `qy-swiper-slide` で、Chuci の IndexedDB キャッシュと自動サムネイル生成を使うようにした。作成ツールは `@c4h/chuci` の `generateThumbnail` と `readMediaItem` を `qy-swiper-slide` にも使える。
 - Chuci 2.0 のビューアの操作を受け継ぐ：画像の拡大・縮小・画面に合わせる・回転のボタンとキー（`+` `-` `0` `L` `R`）、操作の説明（「?」）、モーダル（Tab の閉じ込め・裏のスクロール停止）、Enter・Space でスライドを開く、自動送りの停止ボタンと、ホバー・キーボードのフォーカス・動きを減らす設定での停止。
 - `qy-viewer.open` は `url` と `type` だけの項目（`MediaItemInput`）も受け取る。
+- `image-type="3dmodel"` が glTF 2.0（`.glb`・`.gltf`）も表示する（取り込んだ Chuci の対応）。形式は URL の拡張子、分からないときは Content-Type か先頭のバイトで見分ける。外部のファイルやデコーダを CDN から取りに行かない。Meshopt の圧縮は読め、Draco・KTX2 は読めない（誤りを表示する）。ES 版の配布物は、glTF と Meshopt の読み取り部の 2 ファイルが増えた（使うときだけ読み込む）
 
 #### 2.0 の修正
 - `package.json` に `sideEffects` を宣言し、ES モジュール版のテンプレートの部分を表示部品と別の chunk にした。表示部品だけを読み込む利用側（`import("@c4h/quyuan")` で `qy-swiper` などを登録するだけ）を Vite・Rollup で bundle すると、テンプレートの部分は丸ごと落ちる（名前空間を丸ごと残す bundler では、Nunjucks とテンプレートを守る関数が揃って入る）。以前は Nunjucks の読み込みが副作用として残り、テンプレートを守る関数だけが落ちた Nunjucks（呼び出し元のない死んだコード）が利用側の配布物に入っていた。
@@ -63,6 +64,7 @@ Changes planned for release as 2.0.0. For upgrading from 1.x, see [docs/api/quyu
 - Added Chuci's IndexedDB cache and automatic thumbnail generation to `qy-swiper-slide` elements without `thumbnail-url`. Authoring tools can use `@c4h/chuci`'s `generateThumbnail` and `readMediaItem` with `qy-swiper-slide` too.
 - Inherited the Chuci 2.0 viewer controls: image zoom, fit to screen, and rotate buttons and keys (`+` `-` `0` `L` `R`), the "?" controls help, a modal viewer (Tab stays inside, the page does not scroll), Enter and Space to open a slide, and an autoplay stop button with pausing on hover, keyboard focus, and reduced motion.
 - `qy-viewer.open` accepts items with only `url` and `type` (`MediaItemInput`).
+- `image-type="3dmodel"` also shows glTF 2.0 (`.glb`, `.gltf`), supported by the bundled Chuci. The format comes from the URL extension, or from the Content-Type or the first bytes when it does not say. No environment file or decoder is fetched from a CDN. Meshopt compression can be read; Draco and KTX2 cannot (an error is shown). The ES build has two more files, the glTF and Meshopt readers, loaded only when used
 
 #### 2.0 fixed
 - Declared `sideEffects` in `package.json` and moved the template code of the ES module build into a chunk of its own. When a consumer that only loads the elements (`import("@c4h/quyuan")` to register `qy-swiper` and the others) is bundled with Vite or Rollup, the template code is now left out entirely (a bundler that keeps the whole namespace includes Nunjucks together with the functions that guard templates). Before, loading Nunjucks stayed in as a side effect, so the consumer's bundle carried a copy of Nunjucks without the functions that guard templates (dead code with no caller).

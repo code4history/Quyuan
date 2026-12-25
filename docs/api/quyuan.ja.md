@@ -72,10 +72,10 @@ Chuci へ渡します。
 | 属性 | 意味 |
 |---|---|
 | `image-url` | 元メディアの URL（必須）。 |
-| `image-type` | `image`・`panorama`・`youtube`・`video`・`3dmodel`・`gaussian`（必須）。不明な値は `image` として扱う。 |
+| `image-type` | `image`・`panorama`・`youtube`・`video`・`3dmodel`・`gaussian`（必須）。不明な値は `image` として扱う。`3dmodel` は glTF 2.0（`.glb`・`.gltf`）と OBJ（`.obj`）で、形式は URL の拡張子から決まり、拡張子で分からないときは応答の Content-Type か先頭のバイトで見分ける。Draco・KTX2 で圧縮した glTF は読めない（誤りを表示する）。 |
 | `thumbnail-url` | 明示するサムネイル URL。保存済み・生成済みのサムネイルより優先。 |
 | `caption` | カルーセルとビューアに表示するキャプション。 |
-| `material-url` | `3dmodel` の MTL マテリアル URL。 |
+| `material-url` | `3dmodel` の OBJ に付ける MTL マテリアル URL（glTF では使わない）。 |
 | `camera-position` | `3dmodel`・`gaussian` の初期カメラ位置（`"x,y,z"`）。 |
 | `camera-target` | `3dmodel`・`gaussian` の初期注視点（`"x,y,z"`）。 |
 | `show-texture` | 3D モデルのテクスチャ。属性がない・`"true"` なら表示、それ以外（`""`・`"false"` など）は非表示（1.x と同じ）。ビューアを開いたときにも設定を反映。 |
