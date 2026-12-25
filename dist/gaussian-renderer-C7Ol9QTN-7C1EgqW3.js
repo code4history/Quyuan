@@ -1,8 +1,10 @@
-import { aj as ZQ, ak as mQ, al as WQ, Z as XQ, am as lg, c as L, P as Qg, an as VQ, I as vQ, ao as BQ, b as CI, ap as jQ, aq as pg, S as OI, ar as sI, as as kI, at as yI, i as RA, au as EA, H as aI, ab as zQ, av as KA, aw as l, ax as d, Y as _Q, a0 as CQ, ay as $Q, j as AB, t as fg, az as IB, aA as gB, aB as QB, z as BB, a as bg, C as TA, ah as CB, aC as EB, n as Pg, aD as Fg, E as OA, aE as _, aF as qI, aG as EI, A as EQ, f as DQ, aH as DB, r as iB, h as wB, aI as oB, N as GB, aJ as ug, aK as sB } from "./index-DqwfLPkB.js";
+import { T as ZQ, M as mQ, p as L, b as Qg, w as WQ, x as XQ, y as BQ, V as CI, z as VQ, W as lg, S as OI, U as sI, E as kI, H as yI, Q as RA, I as EA, r as aI, C as vQ, J as KA, K as l, N as d, X as jQ, O as CQ, Y as zQ, Z as _Q, _ as pg, $ as $Q, a0 as AB, a1 as IB, a2 as gB, u as fg, g as TA, q as QB, ad as BB, a3 as CB, a4 as bg, a6 as Fg, a7 as OA, a5 as _, a8 as qI, a9 as EI, a as EQ, aa as DQ, L as EB, F as DB, ab as iB, j as wB, k as Pg, ac as oB } from "./three-stage-B-6jpz4Z-g6z0G8cy.js";
+import { m as GB } from "./index-BU_8SUjW.js";
+import { g as sB, d as ug } from "./orbit-rig-D0Y11xic-DOgMbT6J.js";
 const kB = new CQ(-1, 1, 1, -1, 0, 1);
-class yB extends GB {
+class yB extends wB {
   constructor() {
-    super(), this.setAttribute("position", new ug([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3)), this.setAttribute("uv", new ug([0, 2, 0, 0, 2, 0], 2));
+    super(), this.setAttribute("position", new Pg([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3)), this.setAttribute("uv", new Pg([0, 2, 0, 0, 2, 0], 2));
   }
 }
 const aB = new yB();
@@ -542,7 +544,7 @@ var HA = class {
       }
       case "mat2":
       case "mat2x2": {
-        const g = I, Q = g instanceof sB ? g.elements : I;
+        const g = I, Q = g instanceof oB ? g.elements : I;
         return `${A}(${new Array(4).fill(0).map((B, C) => H(Q[C])).join(", ")})`;
       }
       case "mat2x3": {
@@ -799,7 +801,7 @@ var bB = class extends t {
   dynoOut() {
     return new v(this, this.outKey);
   }
-}, PB = Number.parseInt(oB), uB = PB >= 179, RI = /* @__PURE__ */ new Float32Array(1), xI = new Uint32Array(RI.buffer), cg = "Float16Array" in globalThis, Ug = cg ? new globalThis.Float16Array(1) : null, RQ = new Uint16Array(Ug?.buffer);
+}, PB = Number.parseInt(iB), uB = PB >= 179, RI = /* @__PURE__ */ new Float32Array(1), xI = new Uint32Array(RI.buffer), cg = "Float16Array" in globalThis, Ug = cg ? new globalThis.Float16Array(1) : null, RQ = new Uint16Array(Ug?.buffer);
 function vI(A) {
   return RI[0] = A, xI[0];
 }
@@ -5307,7 +5309,7 @@ void main() {
     #include <logdepthbuf_vertex>
 }`, Ag = null;
 function SI() {
-  return Ag || (DB.splatDefines = SE, Ag = {
+  return Ag || (BB.splatDefines = SE, Ag = {
     splatVertex: RE,
     splatFragment: JE,
     computeVec4Template: hE,
@@ -7213,7 +7215,7 @@ var qE = class {
       else for (const s of B) for (const k of B) for (const y of B)
         Q.set(s * i.x, k * i.y, y * i.z), Q.applyQuaternion(w), Q.add(E), I.min(Q), g.max(Q);
     }
-    return this.splats?.forEachSplat(C), new CB(I, g);
+    return this.splats?.forEachSplat(C), new QB(I, g);
   }
   set objectModifier(A) {
     A ? this.objectModifiers = [A] : this.objectModifiers = void 0;
@@ -7449,9 +7451,9 @@ function AQ(A, I, g, Q) {
 var IQ = (() => {
   const A = new KA(/* @__PURE__ */ new Uint32Array(16384), 4096, 1, l, d);
   return A.internalFormat = "RGBA32UI", A.needsUpdate = !0, A;
-})(), fQ = class extends iB {
+})(), fQ = class extends EB {
   constructor(A) {
-    super(A), this.fileLoader = new wB(A);
+    super(A), this.fileLoader = new DB(A);
   }
   load(A, I, g, Q) {
     return this.loadInternal({
@@ -8258,9 +8260,9 @@ var K, $A = (K = class {
 }, K.viewCenterUniform = new mA({ value: new L() }), K.viewDirUniform = new mA({ value: new L() }), K.sortRadialUniform = new Lg({ value: !0 }), K.emptyTexture = (() => {
   const { width: A, height: I, depth: g, maxSplats: Q } = p(1), B = new Uint32Array(Q * 4), C = new _(B, A, I, g);
   return C.format = l, C.type = d, C.internalFormat = "RGBA32UI", C.needsUpdate = !0, C;
-})(), K.emptyTextures = [K.emptyTexture, K.emptyTexture], K.programExtTemplate = new rI(SI().computeUvec4x2Vec4Template), K.programTemplate = new rI(SI().computeUvec4Vec4Template), K.generatorProgram = /* @__PURE__ */ new WeakMap(), K.fullScreenQuad = new Ng(new qI({ visible: !1 })), K), OE = class extends EB {
+})(), K.emptyTextures = [K.emptyTexture, K.emptyTexture], K.programExtTemplate = new rI(SI().computeUvec4x2Vec4Template), K.programTemplate = new rI(SI().computeUvec4Vec4Template), K.generatorProgram = /* @__PURE__ */ new WeakMap(), K.fullScreenQuad = new Ng(new qI({ visible: !1 })), K), OE = class extends CB {
   constructor() {
-    super(), this.setAttribute("position", new Pg(ZE, 3)), this.setIndex(new Pg(mE, 1));
+    super(), this.setAttribute("position", new bg(ZE, 3)), this.setIndex(new bg(mE, 1));
   }
 }, ZE = new Float32Array([
   -1,
@@ -8288,7 +8290,7 @@ var K, $A = (K = class {
     if (!A.renderer) throw new Error("renderer is required in SparkRenderer options");
     const I = r.makeUniforms();
     Object.assign(I, A.extraUniforms ?? {});
-    const g = SI(), Q = A.premultipliedAlpha ?? !0, B = new OE(), C = new VQ({
+    const g = SI(), Q = A.premultipliedAlpha ?? !0, B = new OE(), C = new WQ({
       glslVersion: BQ,
       vertexShader: A.vertexShader ?? g.splatVertex,
       fragmentShader: A.fragmentShader ?? g.splatFragment,
@@ -8297,12 +8299,12 @@ var K, $A = (K = class {
       transparent: A.transparent ?? !0,
       depthTest: A.depthTest ?? !0,
       depthWrite: A.depthWrite ?? !1,
-      side: vQ,
+      side: XQ,
       allowOverride: !1
     });
     super(B, C), this.renderSize = new CI(), this.lastFrame = -1, this.updateTimeoutId = void 0, this.orderingTexture = null, this.maxSplats = 0, this.activeSplats = 0, this.accumulators = [], this.isDisposed = !1, this.sorting = !1, this.sortDirty = !1, this.latestMappingVersion = -1, this.lastSortTime = 0, this.sortWorker = null, this.sortTimeoutId = void 0, this.sortedCenter = new L().setScalar(Number.NEGATIVE_INFINITY), this.sortedDir = new L().setScalar(0), this.readback32 = /* @__PURE__ */ new Uint32Array(0), this.initWatched = /* @__PURE__ */ new WeakSet(), this.lastLodRaycastTime = 0, this.lodWorker = null, this.lodMeshes = [], this.lodDirty = !1, this.lodIds = /* @__PURE__ */ new Map(), this.lodIdToSplats = /* @__PURE__ */ new Map(), this.lodInitQueue = [], this.lodInitFailed = /* @__PURE__ */ new WeakSet(), this.lodInstances = /* @__PURE__ */ new Map(), this.lodUpdates = [], this.lastTraverseTime = 0, this.pagerId = 0, this.superXY = 1, this.flushAfterGenerate = !1, this.flushAfterRead = !1, this.readPause = 1, this.sortPause = 0, this.sortDelay = 0, this.pageSizeWarning = !1, this.material = C, this.uniforms = I, this.frustumCulled = !1, this.renderer = A.renderer, this.onDirty = A.onDirty, this.dirty = !0, this.autoUpdate = A.autoUpdate ?? !0, this.preUpdate = A.preUpdate ?? !0, this.maxStdDev = A.maxStdDev ?? Math.sqrt(8), this.minPixelRadius = A.minPixelRadius ?? 0, this.maxPixelRadius = A.maxPixelRadius ?? 512, this.accumExtSplats = A.accumExtSplats ?? !1, this.covSplats = A.covSplats ?? !1, this.minAlpha = A.minAlpha ?? 0.5 * (1 / 255), this.enable2DGS = A.enable2DGS ?? !1, this.preBlurAmount = A.preBlurAmount ?? 0, this.blurAmount = A.blurAmount ?? 0.3, this.focalDistance = A.focalDistance ?? 0, this.apertureAngle = A.apertureAngle ?? 0, this.falloff = A.falloff ?? 1, this.clipXY = A.clipXY ?? 1.4, this.focalAdjustment = A.focalAdjustment ?? 1, this.sortRadial = A.sortRadial ?? !0, this.minSortIntervalMs = A.minSortIntervalMs ?? 0, this.enableLod = A.enableLod ?? !0, this.enableDriveLod = A.enableDriveLod ?? this.enableLod, this.enableLodFetching = A.enableLodFetching ?? !0, this.lodSplatCount = A.lodSplatCount, this.lodSplatScale = A.lodSplatScale ?? 1, this.lodRenderScale = A.lodRenderScale ?? 1, this.lodInflate = A.lodInflate ?? !1, this.lodTraverseMode = A.lodTraverseMode ?? "standard", this.pagedExtSplats = A.pagedExtSplats ?? !1;
     const D = Dg() ? ig() ? 96 : 128 : 256;
-    this.maxPagedSplats = A.maxPagedSplats ?? D * 65536, this.numLodFetchers = A.numLodFetchers ?? 3, this.lodCleanupTimeoutMs = A.lodCleanupTimeoutMs ?? 3e3, this.behindFoveate = A.behindFoveate ?? 0.2, this.coneFov0 = A.coneFov0 ?? 90, this.coneFov = A.coneFov ?? 120, this.coneFoveate = A.coneFoveate ?? 0.4, this.lodRaycast = A.lodRaycast === void 0 ? Dg() ? 1e4 : 25e3 : A.lodRaycast, this.lodRaycastIntervalMs = A.lodRaycastIntervalMs ?? 500, this.timer = A.timer ?? new jQ(), this.ownsTimer = !!A.timer;
+    this.maxPagedSplats = A.maxPagedSplats ?? D * 65536, this.numLodFetchers = A.numLodFetchers ?? 3, this.lodCleanupTimeoutMs = A.lodCleanupTimeoutMs ?? 3e3, this.behindFoveate = A.behindFoveate ?? 0.2, this.coneFov0 = A.coneFov0 ?? 90, this.coneFov = A.coneFov ?? 120, this.coneFoveate = A.coneFoveate ?? 0.4, this.lodRaycast = A.lodRaycast === void 0 ? Dg() ? 1e4 : 25e3 : A.lodRaycast, this.lodRaycastIntervalMs = A.lodRaycastIntervalMs ?? 500, this.timer = A.timer ?? new VQ(), this.ownsTimer = !!A.timer;
     const E = {
       extSplats: this.accumExtSplats,
       covSplats: this.covSplats
@@ -8319,7 +8321,7 @@ var K, $A = (K = class {
         colorSpace: OI,
         ...k
       };
-      this.target = new pg(J, S, a), G && (this.backTarget = new pg(J, S, a));
+      this.target = new lg(J, S, a), G && (this.backTarget = new lg(J, S, a));
     }
   }
   static makeUniforms() {
@@ -8412,7 +8414,7 @@ var K, $A = (K = class {
     Q.display.extSplats || G.makeTranslation(Q.display.viewOrigin);
     const s = g.matrixWorld.clone().invert().multiply(G);
     s.decompose(this.uniforms.renderToViewPos.value, this.uniforms.renderToViewQuat.value, new L()), this.uniforms.renderToViewBasis.value.setFromMatrix4(s), this.uniforms.maxStdDev.value = Q.maxStdDev, this.uniforms.minPixelRadius.value = Q.minPixelRadius, this.uniforms.maxPixelRadius.value = Q.maxPixelRadius, this.uniforms.minAlpha.value = Q.minAlpha, this.uniforms.enable2DGS.value = Q.enable2DGS, this.uniforms.lodInflate.value = Q.lodInflate, this.uniforms.preBlurAmount.value = Q.preBlurAmount, this.uniforms.blurAmount.value = Q.blurAmount, this.uniforms.focalDistance.value = Q.focalDistance, this.uniforms.apertureAngle.value = Q.apertureAngle, this.uniforms.falloff.value = Q.falloff, this.uniforms.clipXY.value = Q.clipXY, this.uniforms.focalAdjustment.value = Q.focalAdjustment;
-    const k = D === null ? A.outputColorSpace : E ? D.texture.colorSpace : zQ.workingColorSpace;
+    const k = D === null ? A.outputColorSpace : E ? D.texture.colorSpace : vQ.workingColorSpace;
     if (this.uniforms.encodeLinear.value = k !== OI, this.uniforms.ordering.value = Q.orderingTexture ?? r.emptyOrdering, this.uniforms.enableExtSplats.value = Q.display.extSplats, this.uniforms.enableCovSplats.value = Q.display.covSplats, Q.display.extSplats) {
       const y = Q.display.getTextures();
       this.uniforms.extSplats.value = y[0], this.uniforms.extSplats2.value = y[1];
@@ -8512,7 +8514,7 @@ var K, $A = (K = class {
   driveLod({ visibleGenerators: A, camera: I, scene: g }) {
     const Q = this.defaultSplatTarget(), B = (this.lodSplatCount ?? Q) * this.lodSplatScale;
     let C = 0;
-    if (I instanceof _Q) C = 2 * (1 / I.projectionMatrix.elements[5]) / this.renderSize.y;
+    if (I instanceof jQ) C = 2 * (1 / I.projectionMatrix.elements[5]) / this.renderSize.y;
     else if (I instanceof CQ) {
       const G = (I.top - I.bottom) / I.zoom, s = (I.right - I.left) / I.zoom, k = G / Math.max(1, this.renderSize.y), y = s / Math.max(1, this.renderSize.x);
       C = Math.min(y, k);
@@ -8823,14 +8825,14 @@ var K, $A = (K = class {
   async renderCubeMap({ scene: A, worldCenter: I, size: g = 256, near: Q = 0.1, far: B = 1e3, hideObjects: C = [], update: D = !0, filter: E = !1 }) {
     if (!r.cubeRender || r.cubeRender.target.width !== g || r.cubeRender.near !== Q || r.cubeRender.far !== B) {
       r.cubeRender && r.cubeRender.target.dispose();
-      const G = new $Q(g, {
+      const G = new zQ(g, {
         format: kI,
         type: sI,
         generateMipmaps: E,
-        minFilter: E ? IB : fg,
-        magFilter: fg,
-        colorSpace: E ? AB : OI
-      }), s = new gB(Q, B, G);
+        minFilter: E ? $Q : pg,
+        magFilter: pg,
+        colorSpace: E ? _Q : OI
+      }), s = new AB(Q, B, G);
       r.cubeRender = {
         target: G,
         cubeCamera: s,
@@ -8844,7 +8846,7 @@ var K, $A = (K = class {
     for (const G of C)
       o.set(G, G.visible), G.visible = !1;
     if (D) {
-      const G = new QB();
+      const G = new IB();
       G.position.copy(I), await this.update({
         scene: A,
         camera: G
@@ -8880,14 +8882,14 @@ var K, $A = (K = class {
       update: D,
       filter: !0
     });
-    return r.pmrem || (r.pmrem = new BB(this.renderer)), r.pmrem?.fromCubemap(E).texture;
+    return r.pmrem || (r.pmrem = new gB(this.renderer)), r.pmrem?.fromCubemap(E).texture;
   }
   recurseSetEnvMap(A, I) {
     A.traverse((g) => {
       if (g instanceof Qg)
         if (Array.isArray(g.material))
-          for (const Q of g.material) Q instanceof bg && (Q.envMap = I);
-        else g.material instanceof bg && (g.material.envMap = I);
+          for (const Q of g.material) Q instanceof fg && (Q.envMap = I);
+        else g.material instanceof fg && (g.material.envMap = I);
     });
   }
   async getLodTreeLevel(A, I, g = !1) {
@@ -8918,7 +8920,7 @@ new L(-1, -3, 1).normalize(), new TA(1, 1, 1), new TA(0.5, 0.5, 1);
 new TA(1, 1, 1), new TA(0.25, 0.25, 0.5);
 const VE = 1132;
 function vE(A) {
-  return XQ.radToDeg(2 * Math.atan(A / (2 * VE)));
+  return mQ.radToDeg(2 * Math.atan(A / (2 * VE)));
 }
 const gQ = {
   position: [
@@ -8973,7 +8975,7 @@ async function $E(A, I, g, Q, B) {
       R <= 0 || (A.camera.fov = vE(R), A.camera.updateProjectionMatrix());
     }, { width: k, height: y } = A.size;
     s(k, Q ?? y), Q === void 0 && (G = A.onResize(s));
-    const J = lg(I.cameraPosition) ?? new L(...gQ.position), S = lg(I.cameraTarget) ?? new L(...gQ.target), a = { position: J, target: S };
+    const J = ug(I.cameraPosition) ?? new L(...gQ.position), S = ug(I.cameraTarget) ?? new L(...gQ.target), a = { position: J, target: S };
     return A.camera.position.copy(a.position), A.camera.lookAt(a.target), A.camera.updateMatrixWorld(), A.scene.add(E, i), A.renderer.getDrawingBufferSize(E.renderSize), await QQ(
       E.update({ scene: A.scene, camera: A.camera }),
       g
@@ -8982,7 +8984,7 @@ async function $E(A, I, g, Q, B) {
     throw G?.(), A.scene.remove(E, i), o(), s;
   }
 }
-class ID {
+class QD {
   stage;
   rig;
   cleanup;
@@ -8998,10 +9000,10 @@ class ID {
     try {
       this.loadState = "Loading", D = this.stage = new ZQ(I), Q.requestDebugRefresh();
       const { home: o } = await $E(D, g, C);
-      C.throwIfAborted(), E = new mQ(I, (s) => {
+      C.throwIfAborted(), E = new GB(I, (s) => {
         s.kind === "start" && Q.reportInteraction();
       });
-      const G = new WQ(D.camera, E);
+      const G = new sB(D.camera, E);
       i = this.rig = G, G.setHome(o.position, o.target), D.onResize(() => Q.requestDebugRefresh()), D.onFrame((s) => G.update(s)), this.loadState = "Ready", Q.requestDebugRefresh();
     } catch (o) {
       throw this.cleanup === w && (w(), this.loadState = "Error", Q.requestDebugRefresh()), o;
@@ -9023,7 +9025,7 @@ class ID {
   }
 }
 export {
-  ID as GaussianRenderer,
+  QD as GaussianRenderer,
   gQ as LEGACY_GAUSSIAN_DEFAULT_VIEW,
   VE as LEGACY_GAUSSIAN_FOCAL_LENGTH_PX,
   vE as legacyGaussianVerticalFov,
