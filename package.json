@@ -13,6 +13,8 @@
     "./dist/quyuan.umd.js",
     "./dist/index-*.js",
     "./dist/gaussian-renderer-*.js",
+    "./dist/gltf-model-*.js",
+    "./dist/meshopt_decoder.module-*.js",
     "./src/index.ts",
     "./src/qy-quyuan.ts",
     "./src/components/**",
