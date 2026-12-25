@@ -203,9 +203,10 @@ Chuci 2.0 が npm に出るまで、開発用の依存は `link:../Chuci` です
 
 UI 入口は `@c4h/chuci` `^2.0.0` を optional peer dependency とし、配布する UI
 ビルドに同梱します。Chuci のカルーセルとビューアは Swiper.js・viewer.js・
-gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドでは Gaussian
-スプラット用の Spark を別チャンクとして必要時に読み込むため、`dist/` の全ファイルを
-一緒に配置してください。UMD・CDN ビルドは Spark を内包しています。
+gsplat・A-Frame を使わず、three.js を同梱します。ESM ビルドでは、パノラマと
+3D モデルに使う three.js と、Gaussian スプラット用の Spark を、別チャンクとして
+必要時に読み込みます（画像・動画・YouTube だけのページは取りに行きません）。
+`dist/` の全ファイルを一緒に配置してください。UMD・CDN ビルドはすべてを内包しています。
 テンプレート専用入口では Chuci は不要です。UI コンポーネントの型
 （`QyViewer`・`QySwiper`・`HTMLElementTagNameMap` の `qy-*` エントリ）を使う場合は
 `@c4h/chuci` もインストールしてください。`QySwiper` は Chuci のコンポーネント型を

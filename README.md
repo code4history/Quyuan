@@ -209,8 +209,9 @@ If the host page sets a CSP, add the source expressions needed by the features y
 The UI entry uses `@c4h/chuci` `^2.0.0` as an optional peer dependency and
 bundles it in the distributed UI build. Chuci's carousel and viewers do not use
 Swiper.js, viewer.js, gsplat, or A-Frame; they bundle three.js. The ESM build
-loads a separate Spark chunk on demand for Gaussian splats, so keep all `dist/`
-files together. The UMD/CDN build contains Spark. The template-only entry does
+loads separate chunks on demand: three.js for panoramas and 3D models, and Spark
+for Gaussian splats. A page of images, videos and YouTube links never fetches
+them. Keep all `dist/` files together. The UMD/CDN build contains everything. The template-only entry does
 not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
 `qy-*` entries in `HTMLElementTagNameMap`), install `@c4h/chuci` as well;
 `QySwiper` inherits Chuci's component types.
@@ -220,7 +221,7 @@ not require Chuci. To use the UI component types (`QyViewer`, `QySwiper`, or the
 
 2.0 contains breaking changes. The full list is in the [CHANGELOG](CHANGELOG.md); step-by-step instructions with code are in ["Migrating to 2.0" in `docs/api/quyuan.md`](docs/api/quyuan.md#migrating-to-20).
 
-- Pages (and POI templates) that only write `qy-swiper` / `qy-swiper-slide` in HTML keep working without markup changes. Deploy all files in `dist/` together (the ESM build loads Spark from a separate chunk). The template-only entry point is unchanged.
+- Pages (and POI templates) that only write `qy-swiper` / `qy-swiper-slide` in HTML keep working without markup changes. Deploy all files in `dist/` together (the ESM build loads three.js and Spark from separate chunks). The template-only entry point is unchanged.
 - If you install `@c4h/chuci` yourself, raise it to `^2.0.0` (optional peer dependency).
 - If your JavaScript uses `qy-viewer.open(url, type, attributes)`, `setSwiper`, `setCurrentSlideIndex`, or `qy-swiper.openViewer(imageUrl, imageType, slideIndex)`, switch to `open(items, index, { loop })` and `openViewer(index)`.
 - The `youtube` type displays YouTube videos only. Slides that pointed it at other pages now show an error.

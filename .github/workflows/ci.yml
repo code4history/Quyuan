@@ -1,7 +1,9 @@
 name: CI
 
 on:
+  # 作業の枝は pull_request で 1 回だけ流す（push でも流すと、同じ検査が 2 回走る）
   push:
+    branches: [master, 'train/**']
   pull_request:
 
 permissions:
@@ -38,13 +40,15 @@ jobs:
       run: cp ci/pnpm-workspace.ci.yaml pnpm-workspace.yaml
 
     # Chuci 2.0 が npm に出るまで、開発用の依存は link:../Chuci のまま。CI は単独 clone なので、
-    # 隣に Chuci を置く（同じ名前のブランチがあればそれ、無ければ master。Chuci は dist を commit している）。
+    # 隣に Chuci を置く（同じ名前のブランチ、PR の取り込み先と同じ名前のブランチ、master の順に探す。Chuci は dist を commit している）。
     # Chuci 2.0 の公開後に依存を版指定へ戻し、この手順を消す
     - name: Place the sibling Chuci (until Chuci 2.0 is published)
       env:
         BRANCH: ${{ github.head_ref || github.ref_name }}
+        BASE: ${{ github.base_ref }}
       run: |
         git clone --depth 1 --branch "$BRANCH" https://github.com/code4history/Chuci ../Chuci \
+          || { [ -n "$BASE" ] && git clone --depth 1 --branch "$BASE" https://github.com/code4history/Chuci ../Chuci; } \
           || git clone --depth 1 https://github.com/code4history/Chuci ../Chuci
         git -C ../Chuci log --oneline -1
 

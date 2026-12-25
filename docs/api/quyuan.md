@@ -137,9 +137,9 @@ the center and the apparent size.
 Existing `qy-swiper` and `qy-swiper-slide` markup needs no API changes. Review
 the shared appearance and dependency/deployment changes inherited from Chuci:
 Swiper.js, viewer.js, gsplat, and A-Frame are gone; three.js is bundled. With
-the ESM build, keep every file in `dist/` together so the separate Spark chunk
-can load on demand. The UMD/CDN build contains Spark instead of loading a
-separate chunk. The template-only entry point is unaffected.
+the ESM build, keep every file in `dist/` together so the separate chunks
+(three.js for panoramas and 3D models, Spark for Gaussian splats) can load on
+demand. The UMD/CDN build contains them instead of loading separate chunks. The template-only entry point is unaffected.
 
 Review attributes that previously did not affect rendering. Gaussian
 `camera-position` and `camera-target`, and 3D model `show-texture` and
