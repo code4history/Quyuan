@@ -37,10 +37,10 @@
       </div>
       <!-- サムネイルは自動生成を見せるため、thumbnail-url を書かない（書くとそちらが優先される） -->
       <qy-swiper id="all-media" has-thumb>
-        <qy-swiper-slide image-url="/assets/chikubushima.jpg" image-type="image" caption="画像：竹生島"></qy-swiper-slide>
-        <qy-swiper-slide image-url="/assets/azumaya_panorama1.png" image-type="panorama" caption="360 度：東屋"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/chikubushima.jpg" image-type="image" caption="画像：竹生島"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/azumaya_panorama1.png" image-type="panorama" caption="360 度：東屋"></qy-swiper-slide>
         <qy-swiper-slide image-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" image-type="youtube" caption="YouTube 動画"></qy-swiper-slide>
-        <qy-swiper-slide image-url="/assets/demo-video.mp4" image-type="video" caption="MP4 動画（試験信号）"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/demo-video.mp4" image-type="video" caption="MP4 動画（試験信号）"></qy-swiper-slide>
         <qy-swiper-slide image-url="https://t.tilemap.jp/3ddata/okuman.obj" material-url="https://t.tilemap.jp/3ddata/okuman.mtl" camera-position="0,0.48,1.62" camera-target="0,0,0.3" image-type="3dmodel" caption="3D メッシュ：奥万の地蔵（テクスチャ付き）" debug-mode></qy-swiper-slide>
         <qy-swiper-slide image-url="https://t.tilemap.jp/3ddata/okuman.splat" image-type="gaussian" caption="Gaussian Splatting：奥万の地蔵" debug-mode></qy-swiper-slide>
       </qy-swiper>
@@ -49,8 +49,8 @@
     <section>
       <h2>自動送りとビューアの同期</h2>
       <qy-swiper id="autoplay-slider" autoplay>
-        <qy-swiper-slide image-url="/assets/chikubushima.jpg" thumbnail-url="/assets/chikubushima.jpg" image-type="image" caption="自動送り 1"></qy-swiper-slide>
-        <qy-swiper-slide image-url="/assets/TatebayashiStation.jpg" thumbnail-url="/assets/TatebayashiStation.jpg" image-type="image" caption="自動送り 2"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/chikubushima.jpg" thumbnail-url="./assets/chikubushima.jpg" image-type="image" caption="自動送り 1"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/TatebayashiStation.jpg" thumbnail-url="./assets/TatebayashiStation.jpg" image-type="image" caption="自動送り 2"></qy-swiper-slide>
       </qy-swiper>
     </section>
 
@@ -88,8 +88,8 @@
     const map = L.map('leaflet-map').setView([36.23569, 139.53341], 14);
     L.marker([36.23569, 139.53341]).addTo(map).bindPopup(`
       <qy-swiper>
-        <qy-swiper-slide image-url="/assets/chikubushima.jpg" thumbnail-url="/assets/chikubushima.jpg" image-type="image" caption="ポップアップ 1"></qy-swiper-slide>
-        <qy-swiper-slide image-url="/assets/TatebayashiStation.jpg" thumbnail-url="/assets/TatebayashiStation.jpg" image-type="image" caption="ポップアップ 2"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/chikubushima.jpg" thumbnail-url="./assets/chikubushima.jpg" image-type="image" caption="ポップアップ 1"></qy-swiper-slide>
+        <qy-swiper-slide image-url="./assets/TatebayashiStation.jpg" thumbnail-url="./assets/TatebayashiStation.jpg" image-type="image" caption="ポップアップ 2"></qy-swiper-slide>
       </qy-swiper>
     `, { maxWidth: 360 });
 
